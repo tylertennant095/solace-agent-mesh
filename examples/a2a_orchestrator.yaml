@@ -74,5 +74,5 @@ apps:
       agent_card_publishing: { interval_seconds: 10 }
       agent_discovery: { enabled: true } # Enable discovery and peer delegation instruction injection
       inter_agent_communication:
-        allow_list: ["*"]
+        allow_list: ["AgentMary"]
         request_timeout_seconds: 2000
