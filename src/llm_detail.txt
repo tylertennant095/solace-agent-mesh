@@ -1,6 +1,6 @@
 # LLM Summary Detail File
 
-This file is a concatenation of all individual *llm.txt files found in the directory tree. Each section below corresponds to a specific directory's summary file.
+This file is a concatenation of all individual *llm.txt files found in the 'src' directory tree. Each section below corresponds to a specific directory's summary file.
 
 ================================================================================
 
@@ -365,8 +365,6 @@ async def multimedia_workflow(tool_context):
             {"name": "Presenter", "gender": "female", "tone": "professional"},
             {"name": "
 
-# content_hash: 0d0be1e24971f7ec1b894394591b39ffa220bb091711dd13c3f2834930698ba2
-
 ================================================================================
 
 ## Section 2: solace_agent_mesh/agent/adk/adk_llm.txt
@@ -604,8 +602,6 @@ artifact_service = S3ArtifactService(bucket_name="my-artifacts-bucket")
 
 # Save an artifact
 
-# content_hash: 7a50903e224a36fc219d042406944734a1ddd48a8da298fb1958c7b6938c2fc1
-
 ================================================================================
 
 ## Section 3: solace_agent_mesh/agent/adk/artifacts/artifacts_llm.txt
@@ -782,8 +778,6 @@ await artifact_service.delete_artifact(
 )
 ```
 
-# content_hash: c4df3504afaa30b614cafc8cda2c977b18d0036faabaaec82b2f7a9bc5b082f6
-
 ================================================================================
 
 ## Section 4: solace_agent_mesh/agent/adk/models/models_llm.txt
@@ -797,7 +791,6 @@ This directory contains concrete implementations of the `BaseLlm` interface, pro
 
 ## Files Overview
 - `lite_llm.py` - LLM client using the `litellm` library to support hundreds of models from different providers
-- `models_llm.txt` - Documentation file containing developer guide content
 
 ## Developer API Reference
 
@@ -931,8 +924,6 @@ if __name__ == "__main__":
     asyncio.run(main())
     # asyncio.run(function_calling_example())
 ```
-
-# content_hash: 12789ad2e16cd9ea5a81abdd68258d9ef30520bed5c51ba8d00ea66014191964
 
 ================================================================================
 
@@ -1317,8 +1308,6 @@ async def my_business_tool(
     # Process business logic
     result =
 
-# content_hash: 2521ab26ad16da837d8b433b4c658f98be0c818f06602875503d2fd86abdaa6f
-
 ================================================================================
 
 ## Section 6: solace_agent_mesh/agent/protocol/protocol_llm.txt
@@ -1404,8 +1393,6 @@ await cleanup_agent_session(component, "session_123", "user_456")
 - Uses A2A protocol types from `a2a.types`
 - Integrates with Google ADK for task execution
 - Manages task contexts through `TaskExecutionContext`
-
-# content_hash: 4b8a426320c6f06c621b469c79087c315f5590ef14497ccf17de02eeb66db91d
 
 ================================================================================
 
@@ -1556,6 +1543,8 @@ patch_adk()
   - `get_and_clear_artifact_signals() -> List[Dict[str, Any]]` - Retrieves and clears artifact signals
   - `set_event_loop(loop: asyncio.AbstractEventLoop) -> None` - Stores event loop reference
   - `get_event_loop() -> Optional[asyncio.AbstractEventLoop]` - Retrieves stored event loop
+  - `record_token_usage(input_tokens: int, output_tokens: int, model: str, source: str = "agent", tool_name: Optional[str] = None, cached_input_tokens: int = 0) -> None` - Records token usage for LLM calls
+  - `get_token_usage_summary() -> Dict[str, Any]` - Returns summary of all token usage for the task
 
 **Usage Examples:**
 ```python
@@ -1585,9 +1574,19 @@ task_context.register_peer_sub_task("sub-task-456", correlation_data)
 completed_data = task_context.claim_sub_task_completion("sub-task-456")
 if completed_data:
     print(f"Sub-task completed: {completed_data}")
-```
 
-# content_hash: 71d0f51954403b60ca13bf262a62d221179246501f2430467ae92a93fab98f0d
+# Track token usage
+task_context.record_token_usage(
+    input_tokens=100,
+    output_tokens=50,
+    model="gemini-1.5-pro",
+    source="agent"
+)
+
+# Get usage summary
+usage = task_context.get_token_usage_summary()
+print(f"Total tokens used: {usage['total_tokens']}")
+```
 
 ================================================================================
 
@@ -1650,8 +1649,6 @@ pretty_print_event_history(event_history, max_string_length=100)
 # Handle empty event history (when test fails before any events)
 pretty_print_event_history([])
 ```
-
-# content_hash: 890ba89aa47c5be30f5ec9cdbb4a05e9ee3bd022e56a56fcc4feea72aac653e8
 
 ================================================================================
 
@@ -1921,8 +1918,6 @@ peer_tool = PeerAgentTool("data_analyst_agent", host_component)
 
 ### registry.py
 
-# content_hash: 20fa34bab0871d388e46728669b40fe53f763aeff295c72c42aba81729cabab4
-
 ================================================================================
 
 ## Section 10: solace_agent_mesh/agent/utils/utils_llm.txt
@@ -2065,8 +2060,6 @@ def my_tool(callback_context):
     original_id = get_original_session_id(tool_context._invocation_context)
     # "session123:tool456" -> "session123"
 ```
-
-# content_hash: b3aa9a05daf2be266a8a43107328da63d05222408df1b57e46af1c75415d5b7d
 
 ================================================================================
 
@@ -2254,8 +2247,6 @@ topic = get_agent_request_topic("my-namespace", "my-agent")
 # Create a send message request
 message = create_agent_text_message("Hello agent!")
 request = create_sen
-
-# content_hash: 9b1778648fd65100e79527a9b08867fe94c18b13a52bbe33d86f2e4a6cd62269
 
 ================================================================================
 
@@ -2669,8 +2660,6 @@ validator.validate_definition(error_response, 'JSONRPCErrorResponse')
 
 This comprehensive guide shows how to use both the main A2A specification and the specialized signal schemas together to build compliant agent-to-agent communication systems in the Solace Agent Mesh, including progress tracking, tool invocation monitoring, LLM call tracking, and artifact creation progress.
 
-# content_hash: f9b143dcd949464f8cf51960be146ae5a87bdd25fd2af5cd93c400925212bb24
-
 ================================================================================
 
 ## Section 13: solace_agent_mesh/common/a2a_spec/schemas/schemas_llm.txt
@@ -2685,15 +2674,21 @@ This directory contains JSON Schema definitions for various agent-to-agent (A2A)
 ## Files Overview
 - `agent_progress_update.json` - Schema for general agent progress status messages
 - `artifact_creation_progress.json` - Schema for tracking file/artifact creation progress with chunked data
-- `llm_invocation.json` - Schema for LLM model invocation signals
+- `llm_invocation.json` - Schema for LLM model invocation signals with usage tracking
 - `tool_invocation_start.json` - Schema for tool execution start notifications
-- `tool_result.json` - Schema for tool execution completion results
+- `tool_result.json` - Schema for tool execution completion results with optional LLM usage
 - `schemas_llm.txt` - Previous developer guide (legacy documentation)
 
 ## Developer API Reference
 
 ### agent_progress_update.json
 **Purpose:** Defines the schema for agent progress update signals that communicate human-readable status messages between agents.
+
+**Import:** Load as JSON schema for validation
+```python
+import json
+from jsonschema import validate
+```
 
 **Schema Structure:**
 ```json
@@ -2726,6 +2721,12 @@ validate(instance=data, schema=schema)
 
 ### artifact_creation_progress.json
 **Purpose:** Defines the schema for tracking progress during file or artifact creation operations with chunked data transfer.
+
+**Import:** Load as JSON schema for validation
+```python
+import json
+from jsonschema import validate
+```
 
 **Schema Structure:**
 ```json
@@ -2763,19 +2764,36 @@ validate(instance=data, schema=schema)
 ```
 
 ### llm_invocation.json
-**Purpose:** Defines the schema for LLM invocation signals that communicate when an agent is calling a language model.
+**Purpose:** Defines the schema for LLM invocation signals that communicate when an agent is calling a language model, including token usage tracking.
+
+**Import:** Load as JSON schema for validation
+```python
+import json
+from jsonschema import validate
+```
 
 **Schema Structure:**
 ```json
 {
   "type": "llm_invocation",
-  "request": "object"
+  "request": "object",
+  "usage": {
+    "input_tokens": "integer",
+    "output_tokens": "integer",
+    "cached_input_tokens": "integer",
+    "model": "string"
+  }
 }
 ```
 
 **Properties:**
 - `type: "llm_invocation"` - Constant identifier for this signal type (required)
 - `request: object` - Sanitized representation of the LlmRequest object sent to the model (required)
+- `usage: object` - Token usage information for this LLM call (optional)
+  - `input_tokens: integer` - Number of input/prompt tokens (required in usage)
+  - `output_tokens: integer` - Number of output/completion tokens (required in usage)
+  - `cached_input_tokens: integer` - Number of cached input tokens (optional)
+  - `model: string` - Model identifier used for this call (required in usage)
 
 **Usage Examples:**
 ```python
@@ -2786,13 +2804,19 @@ from jsonschema import validate
 with open('solace_agent_mesh/common/a2a_spec/schemas/llm_invocation.json') as f:
     schema = json.load(f)
 
-# Valid data example
+# Valid data example with usage tracking
 data = {
     "type": "llm_invocation",
     "request": {
         "model": "gpt-4",
         "messages": [{"role": "user", "content": "Analyze this data"}],
         "temperature": 0.7
+    },
+    "usage": {
+        "input_tokens": 150,
+        "output_tokens": 75,
+        "cached_input_tokens": 50,
+        "model": "gpt-4"
     }
 }
 validate(instance=data, schema=schema)
@@ -2800,6 +2824,12 @@ validate(instance=data, schema=schema)
 
 ### tool_invocation_start.json
 **Purpose:** Defines the schema for tool invocation start signals that notify when an agent begins executing a tool.
+
+**Import:** Load as JSON schema for validation
+```python
+import json
+from jsonschema import validate
+```
 
 **Schema Structure:**
 ```json
@@ -2840,7 +2870,13 @@ validate(instance=data, schema=schema)
 ```
 
 ### tool_result.json
-**Purpose:** Defines the schema for tool execution result signals that communicate the completion and results of tool invocations.
+**Purpose:** Defines the schema for tool execution result signals that communicate the completion and results of tool invocations, with optional LLM usage tracking.
+
+**Import:** Load as JSON schema for validation
+```python
+import json
+from jsonschema import validate
+```
 
 **Schema Structure:**
 ```json
@@ -2848,7 +2884,13 @@ validate(instance=data, schema=schema)
   "type": "tool_result",
   "tool_name": "string",
   "result_data": "any",
-  "function_call_id": "string"
+  "function_call_id": "string",
+  "llm_usage": {
+    "input_tokens": "integer",
+    "output_tokens": "integer",
+    "cached_input_tokens": "integer",
+    "model": "string"
+  }
 }
 ```
 
@@ -2857,6 +2899,11 @@ validate(instance=data, schema=schema)
 - `tool_name: string` - Name of the tool that was called (required)
 - `result_data: any` - The data returned by the tool (required, can be any type)
 - `function_call_id: string` - ID from the LLM's function call that this result corresponds to (required)
+- `llm_usage: object` - Token usage if this tool made LLM calls (optional)
+  - `input_tokens: integer` - Total input tokens used by tool's LLM calls (required in llm_usage)
+  - `output_tokens: integer` - Total output tokens used by tool's LLM calls (required in llm_usage)
+  - `cached_input_tokens: integer` - Number of cached input tokens (optional)
+  - `model: string` - Model identifier(s) used by the tool (required in llm_usage)
 
 **Usage Examples:**
 ```python
@@ -2867,16 +2914,20 @@ from jsonschema import validate
 with open('solace_agent_mesh/common/a2a_spec/schemas/tool_result.json') as f:
     schema = json.load(f)
 
-# Valid data example
+# Valid data example with LLM usage
 data = {
     "type": "tool_result",
-    "tool_name": "file_reader",
+    "tool_name": "web_search",
     "result_data": {
-        "content": "File contents here...",
-        "size": 1024,
-        "encoding": "utf-8"
+        "results": ["Result 1", "Result 2"],
+        "count": 2
     },
-    "function_call_id": "call_abc123"
+    "function_call_id": "call_abc123",
+    "llm_usage": {
+        "input_tokens": 200,
+        "output_tokens": 100,
+        "model": "gpt-4"
+    }
 }
 validate(instance=data, schema=schema)
 ```
@@ -2886,8 +2937,9 @@ validate(instance=data, schema=schema)
 import json
 from jsonschema import validate
 from pathlib import Path
+from typing import Dict, Any
 
-def validate_a2a_signal(signal_data: dict, schema_name: str) -> bool:
+def validate_a2a_signal(signal_data: Dict[str, Any], schema_name: str) -> bool:
     """Validate A2A signal data against its schema."""
     schema_path = Path(f"solace_agent_mesh/common/a2a_spec/schemas/{schema_name}.json")
     
@@ -2901,6 +2953,12 @@ def validate_a2a_signal(signal_data: dict, schema_name: str) -> bool:
         print(f"Validation failed: {e}")
         return False
 
+def load_schema(schema_name: str) -> Dict[str, Any]:
+    """Load a specific A2A signal schema."""
+    schema_path = Path(f"solace_agent_mesh/common/a2a_spec/schemas/{schema_name}.json")
+    with open(schema_path) as f:
+        return json.load(f)
+
 # Example usage
 progress_data = {
     "type": "agent_progress_update",
@@ -2909,9 +2967,16 @@ progress_data = {
 
 if validate_a2a_signal(progress_data, "agent_progress_update"):
     print("Signal is valid!")
-```
 
-# content_hash: 3e5a2f693dc3f4536f9c958168677fe2e3a0e18b3dc319891aceccb5ccfdda8a
+# Load all schemas for batch validation
+schemas = {
+    "agent_progress": load_schema("agent_progress_update"),
+    "artifact_progress": load_schema("artifact_creation_progress"),
+    "llm_invocation": load_schema("llm_invocation"),
+    "tool_start": load_schema("tool_invocation_start"),
+    "tool_result": load_schema("tool_result")
+}
+```
 
 ================================================================================
 
@@ -3000,6 +3065,8 @@ Together, these components form a cohesive ecosystem, enabling developers to eit
 
 **Classes/Functions/Constants:**
 - `DEFAULT_COMMUNICATION_TIMEOUT: int`: Default timeout for communication operations (600 seconds / 10 minutes).
+- `TEXT_ARTIFACT_CONTEXT_MAX_LENGTH_CAPACITY: int`: Maximum number of characters that can be loaded from a text artifact (200,000).
+- `TEXT_ARTIFACT_CONTEXT_DEFAULT_LENGTH: int`: Default number of characters to load from a text artifact (100,000).
 
 #### data_parts.py
 **Purpose:** Defines Pydantic models for structured data payloads used in A2A DataPart objects, corresponding to JSON schemas for agent communication signals.
@@ -3014,6 +3081,7 @@ Together, these components form a cohesive ecosystem, enabling developers to eit
 - **`LlmInvocationData`**: Data model for LLM invocation signals.
   - `type: Literal["llm_invocation"]`: The constant type identifier.
   - `request: Dict[str, Any]`: A sanitized representation of the LlmRequest object.
+  - `usage: Optional[Dict[str, Any]]`: Token usage information for this LLM call.
 - **`AgentProgressUpdateData`**: Data model for agent progress update signals.
   - `type: Literal["agent_progress_update"]`: The constant type identifier.
   - `status_text: str`: A human-readable progress message.
@@ -3027,6 +3095,7 @@ Together, these components form a cohesive ecosystem, enabling developers to eit
   - `tool_name: str`: The name of the tool that was called.
   - `result_data: Any`: The data returned by the tool.
   - `function_call_id: str`: The ID from the LLM's function call.
+  - `llm_usage: Optional[Dict[str, Any]]`: Token usage if this tool made LLM calls.
 
 #### exceptions.py
 **Purpose:** Defines custom exceptions specific to the Solace Agent Mesh system.
@@ -3163,23 +3232,7 @@ from solace_agent_mesh.common.types import (
     TaskState,
     AgentCard
 )
-from solace_agent_mesh.common.agent_registry import AgentRegistry
-
-# Create a message
-message = Message(
-    role="user",
-    parts=[TextPart(text="Hello, can you help me analyze this document?")]
-)
-
-# Translate to ADK format for processing
-adk_content = translate_a2a_to_adk_content(message, "[Example]")
-print(f"ADK Content: {adk_content}")
-
-# Generate topic names for communication
-namespace = "my-company/ai-agents"
-agent
-
-# content_hash: b14b9d0305354a2f2496cf813161323d2e6a889207620c93ca9a2f456c6eb2cf
+from solace_
 
 ================================================================================
 
@@ -3360,8 +3413,6 @@ MiddlewareRegistry.reset_bindings()
 print(f"Registry Status after reset: {MiddlewareRegistry.get_registry_status()}")
 ```
 
-# content_hash: 9f505d5203463aeca42959c92c78fe35212f34e4ea0288b67c1c6a6450117d6c
-
 ================================================================================
 
 ## Section 16: solace_agent_mesh/common/sac/sac_llm.txt
@@ -3437,8 +3488,6 @@ agent.run()
 # Later, cleanup
 agent.cleanup()
 ```
-
-# content_hash: 8ba90bbcaab8684e6611224e74cb0bb86a9cf87d6dccd25352d70ee3d851a06b
 
 ================================================================================
 
@@ -3549,8 +3598,6 @@ topic = SamEventService.get_event_topic("my_namespace", "session.deleted")
 print(topic)  # Returns the proper SAM events topic
 ```
 
-# content_hash: e2f1353fe6841458c68f294efc03e1fdbac3632f78507e6e58044bb0c59919af
-
 ================================================================================
 
 ## Section 18: solace_agent_mesh/common/services/providers/providers_llm.txt
@@ -3578,7 +3625,7 @@ This file contains no public classes or functions - it serves only as package do
 
 **Classes:**
 - `LocalFileIdentityService(config: Dict[str, Any])` - Identity service that sources user data from a local JSON file
-  - `async get_user_profile(auth_claims: Dict[str, Any], **kwargs: Any) -> Optional[Dict[str, Any]]` - Looks up a user profile using the lookup key from auth claims
+  - `async get_user_profile(auth_claims: Dict[str, Any]) -> Optional[Dict[str, Any]]` - Looks up a user profile using the lookup key from auth claims
   - `async search_users(query: str, limit: int = 10) -> List[Dict[str, Any]]` - Performs case-insensitive search on user names and emails
   - `file_path: str` - Path to the JSON file containing user data
   - `lookup_key: str` - Key used to identify users (defaults to "id")
@@ -3635,8 +3682,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-# content_hash: dedeab896bc453e831712ed31f7cde65201aaf64df9c9b18a74c6c680ff5d007
 
 ================================================================================
 
@@ -4006,8 +4051,6 @@ asyncio.run(setup_file_based_identity())
 
 This comprehensive guide shows how the services framework provides a clean, extensible way to integrate various data sources while maintaining consistent interfaces and supporting both built-in providers and external plugins through the factory pattern and plugin system.
 
-# content_hash: 94f119c486cb6443ca4cff55ac20c2f3f8ebb543d108e2920ba004861ac45f51
-
 ================================================================================
 
 ## Section 20: solace_agent_mesh/common/utils/embeds/embeds_llm.txt
@@ -4232,8 +4275,6 @@ result, error, size = await evaluate_embed(
 ```
 
 ### types.py
-
-# content_hash: 2f31c6289fe46fe2ebb4c490574d6d030547346221337f730f315f7b3cac572f
 
 ================================================================================
 
@@ -4576,8 +4617,6 @@ async def webhook_handler(request: Request):
     except Exception as e:
         print(f"
 
-# content_hash: d80ffe631ca180ea5aacca592313af42838960a949c8664559a957c2492fa86f
-
 ================================================================================
 
 ## Section 22: solace_agent_mesh/core_a2a/core_a2a_llm.txt
@@ -4672,8 +4711,6 @@ all_agents = service.get_all_agents()
 agent_card = AgentCard(name="new_agent", description="A new agent")
 service.process_discovery_message(agent_card)
 ```
-
-# content_hash: fcc947b32fa06db11f6cdf1064dfd9a68ee152373677a574602c182fc8c62f56
 
 ================================================================================
 
@@ -4904,13 +4941,13 @@ if retrieved_context:
 context_manager.remove_context(task_id)
 ```
 
-# content_hash: d4c2db1028353b8681776233d283c8582336edb7f09e5ac2b505848eef59ef53
-
 ================================================================================
 
 ## Section 24: solace_agent_mesh/gateway/gateway_llm.txt
 
 **Source file:** `solace_agent_mesh/gateway/gateway_llm.txt`
+
+I notice the content was cut off at the end. Let me provide the complete developer guide based on the available information:
 
 # DEVELOPER GUIDE: gateway
 
@@ -5227,8 +5264,6 @@ async def my_custom_endpoint(
 
 # Create and run the web UI gateway
 webui_app = WebUIBackendApp(app_info=webui_config)
-# Note: To add custom routers, you would typically modify the main.py
-# or extend the component to include additional routers
 webui_app.run()
 ```
 
@@ -5282,9 +5317,7 @@ async def get_session_info(request: Request):
 
 ```python
 import asyncio
-from solace_agent_mesh.gateway.slack
-
-# content_hash: 557a66a1a22e51d219e219bb67dd3f7270ecb0cf4dee29ebf41ce03401f95c60
+from solace_agent_mesh.gateway.slack.app import Sl
 
 ================================================================================
 
@@ -5295,7 +5328,7 @@ from solace_agent_mesh.gateway.slack
 # DEVELOPER GUIDE: alembic
 
 ## Quick Summary
-This directory contains Alembic database migration configuration and version files for the HTTP SSE gateway. It provides database schema management capabilities, including initial table creation, performance optimization through indexing, timestamp format standardization, and task management features. The directory consists of the main Alembic environment configuration (`env.py`) and a versions subdirectory containing sequential migration files that handle schema evolution over time.
+This directory contains Alembic database migration configuration and version files for the HTTP SSE gateway. It provides database schema management capabilities, including initial table creation, performance optimization through indexing, timestamp format standardization, and task management features with token usage tracking. The directory consists of the main Alembic environment configuration (`env.py`) and a versions subdirectory containing sequential migration files that handle schema evolution over time.
 
 ## Files and Subdirectories Overview
 - **Direct files:**
@@ -5323,7 +5356,7 @@ This directory contains Alembic database migration configuration and version fil
 ### Subdirectory APIs
 
 #### versions/
-**Purpose:** Contains sequential Alembic migration files that define database schema changes including core tables, indexes, timestamp modernization, and task management
+**Purpose:** Contains sequential Alembic migration files that define database schema changes including core tables, indexes, timestamp modernization, task management, and token usage tracking
 **Key Exports:** Migration functions for complete schema evolution (upgrade/downgrade operations)
 **Import Examples:**
 ```python
@@ -5338,6 +5371,7 @@ This directory contains Alembic database migration configuration and version fil
 - `b1c2d3e4f5g6` - Performance indexes for query optimization
 - `f6e7d8c9b0a1` - Timestamp conversion to epoch milliseconds
 - `079e06e9b448` - Task management tables (tasks, task_events, feedback)
+- `20250930_token_usage` - Token usage tracking columns for AI model consumption monitoring
 
 ## Complete Usage Guide
 
@@ -5399,6 +5433,10 @@ alembic upgrade f6e7d8c9b0a1
 # Step 4: Add task management features
 alembic upgrade 079e06e9b448
 # Creates: tasks, task_events, feedback tables with proper relationships
+
+# Step 5: Add token usage tracking
+alembic upgrade 20250930_token_usage
+# Adds: token usage columns for AI model consumption monitoring
 ```
 
 ### 4. Working with Different Database Engines
@@ -5433,6 +5471,7 @@ from solace_agent_mesh.gateway.http_sse.repository.models.feedback_model import 
 # - Proper indexes for performance
 # - Standardized column names
 # - Complete task management functionality
+# - Token usage tracking for AI model consumption
 ```
 
 ### 6. Offline Migration Generation
@@ -5447,8 +5486,8 @@ alembic upgrade d5b3f8f2e9a0 --sql
 # Generate SQL for all pending migrations
 alembic upgrade head --sql
 
-# Generate SQL for task management migration
-alembic upgrade 079e06e9b448 --sql
+# Generate SQL for token usage migration
+alembic upgrade 20250930_token_usage --sql
 ```
 
 ### 7. Common Development Patterns
@@ -5503,6 +5542,10 @@ alembic upgrade head --sql > migration.sql
 --   end_time (BigInteger, epoch ms)
 --   status (String)
 --   initial_request_text (Text)
+--   total_input_tokens (Integer)
+--   total_output_tokens (Integer)
+--   total_cached_input_tokens (Integer)
+--   token_usage_details (Text, JSON)
 
 -- task_events table:
 --   id (String, Primary Key)
@@ -5552,9 +5595,29 @@ alembic upgrade head --sql > migration.sql
 # - More efficient for large datasets
 ```
 
-This Alembic configuration provides a comprehensive database migration system that handles schema evolution, performance optimization, cross-database compatibility, and complete task management functionality for the HTTP SSE gateway component.
+### 10. Token Usage Tracking
 
-# content_hash: 387da185d35e121cc99486d0f1e8b13d4b15c39d92cf5af094c4866c5f554dac
+```python
+# The 20250930_token_usage migration adds AI model consumption tracking:
+
+# Token usage columns added to tasks table:
+# - total_input_tokens: Total input tokens consumed
+# - total_output_tokens: Total output tokens generated
+# - total_cached_input_tokens: Cached input tokens used
+# - token_usage_details: JSON field for detailed token usage breakdown
+
+# Usage example after migration:
+from solace_agent_mesh.gateway.http_sse.repository.models.task_model import TaskModel
+
+# Query tasks with token usage
+task = session.query(TaskModel).filter_by(id="task_id").first()
+print(f"Input tokens: {task.total_input_tokens}")
+print(f"Output tokens: {task.total_output_tokens}")
+print(f"Cached tokens: {task.total_cached_input_tokens}")
+print(f"Details: {task.token_usage_details}")
+```
+
+This Alembic configuration provides a comprehensive database migration system that handles schema evolution, performance optimization, cross-database compatibility, complete task management functionality, and AI model token usage tracking for the HTTP SSE gateway component.
 
 ================================================================================
 
@@ -5565,13 +5628,14 @@ This Alembic configuration provides a comprehensive database migration system th
 # DEVELOPER GUIDE: versions
 
 ## Quick Summary
-This directory contains Alembic database migration files for the HTTP SSE gateway. These migrations handle the evolution of the database schema, including initial table creation, performance optimization through indexing, timestamp format standardization, and task management features.
+This directory contains Alembic database migration files for the HTTP SSE gateway. These migrations handle the evolution of the database schema, including initial table creation, performance optimization through indexing, timestamp format standardization, and task management features with token usage tracking.
 
 ## Files Overview
 - `20250910_d5b3f8f2e9a0_create_initial_database.py` - Creates the initial database schema with sessions and chat_messages tables
 - `20250911_b1c2d3e4f5g6_add_database_indexes.py` - Adds performance indexes for common query patterns
 - `20250916_f6e7d8c9b0a1_convert_timestamps_to_epoch_and_align_columns.py` - Converts datetime columns to epoch milliseconds and standardizes column names
 - `20250928_079e06e9b448_add_tasks_task_events_and_feedback_.py` - Adds task management tables (tasks, task_events, feedback)
+- `20250930_add_token_usage_to_tasks.py` - Adds token usage tracking columns to tasks table
 - `versions_llm.txt` - LLM-generated documentation for the versions directory
 
 ## Developer API Reference
@@ -5667,6 +5731,27 @@ alembic upgrade 079e06e9b448
 
 # Rollback this migration
 alembic downgrade f6e7d8c9b0a1
+```
+
+### 20250930_add_token_usage_to_tasks.py
+**Purpose:** Adds token usage tracking columns to the tasks table for monitoring AI model consumption
+**Import:** This is an Alembic migration file - not directly imported
+
+**Functions:**
+- `upgrade() -> None` - Adds token usage columns (total_input_tokens, total_output_tokens, total_cached_input_tokens, token_usage_details) to tasks table
+- `downgrade() -> None` - Removes all token usage columns from tasks table
+
+**Constants/Variables:**
+- `revision: str` - Migration identifier "20250930_token_usage"
+- `down_revision: Union[str, None]` - Previous migration "079e06e9b448"
+
+**Usage Examples:**
+```bash
+# Run this migration
+alembic upgrade 20250930_token_usage
+
+# Rollback this migration
+alembic downgrade 079e06e9b448
 
 # Run all migrations to latest
 alembic upgrade head
@@ -5676,6 +5761,9 @@ alembic current
 
 # View migration history
 alembic history
+
+# Generate new migration
+alembic revision --autogenerate -m "description"
 ```
 
 **Database Schema After All Migrations:**
@@ -5685,12 +5773,11 @@ alembic history
 -- chat_messages: id, session_id, message, sender_type, sender_name, created_time
 
 -- Task management tables:
--- tasks: id, user_id, start_time, end_time, status, initial_request_text
+-- tasks: id, user_id, start_time, end_time, status, initial_request_text,
+--        total_input_tokens, total_output_tokens, total_cached_input_tokens, token_usage_details
 -- task_events: id, task_id, user_id, created_time, topic, direction, payload
 -- feedback: id, session_id, task_id, user_id, rating, comment, created_time
 ```
-
-# content_hash: f89c34895065e2d61071b6878df2dd1e13dea529f9e2ec12a72e4a1d767d2274
 
 ================================================================================
 
@@ -5802,139 +5889,140 @@ if not visualization_queue.empty():
 # }
 ```
 
-# content_hash: 6add2167cb9fdee9ed3e46635d6b4e9391cf062dde9e14dba250a3f33c6c4f73
-
 ================================================================================
 
 ## Section 28: solace_agent_mesh/gateway/http_sse/http_sse_llm.txt
 
 **Source file:** `solace_agent_mesh/gateway/http_sse/http_sse_llm.txt`
 
-# DEVELOPER GUIDE for the http_sse directory
+# DEVELOPER GUIDE: http_sse
 
 ## Quick Summary
-The `http_sse` directory implements a complete HTTP/SSE (Server-Sent Events) gateway for the A2A (Agent-to-Agent) system. Its primary purpose is to serve a web-based user interface and act as a bridge between standard web protocols (HTTP, WebSockets/SSE) and the backend A2A messaging fabric.
+The `http_sse` directory implements a complete HTTP/SSE (Server-Sent Events) gateway for the A2A (Agent-to-Agent) system. It serves as a bridge between web-based user interfaces and the backend A2A messaging fabric, providing real-time communication capabilities through HTTP REST APIs and Server-Sent Events streaming.
 
-The architecture is centered around the `WebUIBackendComponent`, a custom Solace AI Connector (SAC) component that hosts an embedded FastAPI web server. This component manages shared state and resources, such as the `SSEManager` for real-time updates, the `SessionManager` for user sessions, and the `AgentRegistry` for discovering available agents.
+The architecture centers around the `WebUIBackendComponent`, a custom Solace AI Connector (SAC) component that hosts an embedded FastAPI web server. This component manages shared resources including the `SSEManager` for real-time updates, `SessionManager` for user sessions, and `AgentRegistry` for agent discovery. The system provides comprehensive functionality including session management, task logging, data retention, feedback collection, and A2A message visualization.
 
-Subdirectories organize the functionality:
-- `routers/` defines the REST API endpoints (e.g., `/tasks`, `/agents`).
-- `services/` contains the business logic that the API endpoints call.
-- `dependencies.py` uses FastAPI's dependency injection system to provide the routers and services with safe access to the shared resources managed by the main component.
-- `components/` contains specialized SAC components, for example, to forward A2A messages for real-time visualization.
-
-This design creates a clean separation of concerns, where the web layer (FastAPI) is decoupled from the core messaging and state management layer (SAC Component).
+Subdirectories organize functionality by layer: `routers/` defines REST API endpoints, `services/` contains business logic, `repository/` handles data persistence, `components/` provides specialized SAC components, and `shared/` contains common utilities. The `dependencies.py` file uses FastAPI's dependency injection to provide clean separation between the web layer and core messaging components.
 
 ## Files and Subdirectories Overview
 - **Direct files:**
-  - `__init__.py`: Standard Python package initializer.
-  - `alembic.ini`: Alembic database migration configuration file.
-  - `app.py`: Defines the main SAC `WebUIBackendApp`, which specifies configuration and launches the component.
-  - `component.py`: The core SAC component that hosts the FastAPI server and manages all shared resources and A2A logic.
-  - `dependencies.py`: Provides FastAPI dependency injectors for accessing shared resources like services and managers.
-  - `main.py`: The main FastAPI application instance, including middleware, router mounting, and exception handling.
-  - `session_manager.py`: Manages web user sessions and maps them to unique A2A client and session IDs.
-  - `sse_manager.py`: Manages Server-Sent Event (SSE) connections for streaming real-time updates to clients.
-  - `sse_event_buffer.py`: Thread-safe buffer for holding early SSE events before a client connects.
+  - `__init__.py`: Standard Python package initializer
+  - `alembic.ini`: Alembic database migration configuration
+  - `app.py`: Main SAC `WebUIBackendApp` class defining configuration schema and component creation
+  - `component.py`: Core SAC component hosting FastAPI server and managing shared resources
+  - `dependencies.py`: FastAPI dependency injectors for accessing shared resources
+  - `main.py`: FastAPI application instance with middleware, routing, and exception handling
+  - `session_manager.py`: Web user session management and A2A identity mapping
+  - `sse_manager.py`: Server-Sent Event connection management for real-time streaming
+  - `sse_event_buffer.py`: Thread-safe buffer for early SSE events before client connection
 - **Subdirectories:**
-  - `alembic/`: Database migration configuration and version files for schema management.
-  - `components/`: Contains specialized SAC components, such as for forwarding messages to the visualization system.
-  - `repository/`: Data access layer implementing the Repository pattern with SQLAlchemy ORM models.
-  - `routers/`: Defines the FastAPI `APIRouter` modules for all REST API endpoints.
-  - `services/`: Encapsulates business logic for agents, tasks, and other domain-specific operations.
-  - `shared/`: Common utilities, constants, enums, and types used across all layers.
-  - `utils/`: Utility functions for creating .stim file structures from task data.
+  - `alembic/`: Database migration configuration and version files
+  - `components/`: Specialized SAC components for message forwarding and visualization
+  - `repository/`: Data access layer with Repository pattern and SQLAlchemy ORM models
+  - `routers/`: FastAPI router modules defining REST API endpoints
+  - `services/`: Business logic layer for domain-specific operations
+  - `shared/`: Common utilities, constants, enums, and exception handling
+  - `utils/`: Utility functions for creating .stim file structures from task data
 
 ## Developer API Reference
 
 ### Direct Files
 
 #### app.py
-**Purpose:** This file defines the `WebUIBackendApp`, a custom SAC (Solace AI Connector) App class. It is responsible for defining the configuration schema for the entire HTTP/SSE gateway and programmatically creating the `WebUIBackendComponent`.
+**Purpose:** Defines the main SAC application class with configuration schema for the HTTP/SSE gateway
 **Import:** `from solace_agent_mesh.gateway.http_sse.app import WebUIBackendApp`
 
 **Classes/Functions/Constants:**
-- **`WebUIBackendApp(BaseGatewayApp)`**: The main application class. It extends `BaseGatewayApp` and adds a list of WebUI-specific configuration parameters to the application schema.
-- **`SPECIFIC_APP_SCHEMA_PARAMS: List[Dict[str, Any]]`**: A constant list defining the configuration parameters specific to the HTTP/SSE gateway, such as `session_secret_key`, `fastapi_host`, `fastapi_port`, and various frontend-related settings.
+- **`WebUIBackendApp(BaseGatewayApp)`**: Main application class extending BaseGatewayApp with WebUI-specific configuration
+  - `get_component() -> WebUIBackendComponent | None`: Retrieves the running component instance
+  - `_get_gateway_component_class() -> type[BaseGatewayComponent]`: Returns WebUIBackendComponent class
+- **`SPECIFIC_APP_SCHEMA_PARAMS: List[Dict[str, Any]]`**: Configuration parameters including session_secret_key, FastAPI settings, frontend configuration, database settings, and feature flags
 
 #### component.py
-**Purpose:** This is the core component of the gateway. It hosts the FastAPI server, manages all shared state (like the SSE and Session managers), handles the lifecycle of the web server, and implements the logic for translating between external HTTP requests and internal A2A messages.
+**Purpose:** Core SAC component hosting FastAPI server and managing all shared resources and A2A logic
 **Import:** `from solace_agent_mesh.gateway.http_sse.component import WebUIBackendComponent`
 
 **Classes/Functions/Constants:**
-- **`WebUIBackendComponent(BaseGatewayComponent)`**: The main component class. Developers will primarily interact with its instances via the dependency injection system.
-  - **Public Accessor Methods (for Dependencies):**
-    - `get_sse_manager() -> SSEManager`: Returns the shared `SSEManager` instance.
-    - `get_session_manager() -> SessionManager`: Returns the shared `SessionManager` instance.
-    - `get_agent_registry() -> AgentRegistry`: Returns the shared `AgentRegistry` instance.
-    - `get_core_a2a_service() -> CoreA2AService`: Returns the core service for creating A2A messages.
-    - `get_shared_artifact_service() -> Optional[BaseArtifactService]`: Returns the service for artifact storage.
-    - `get_namespace() -> str`: Returns the configured A2A namespace.
-    - `get_gateway_id() -> str`: Returns the unique ID of this gateway.
-  - **Core Logic Methods:**
-    - `publish_a2a(topic: str, payload: Dict, user_properties: Optional[Dict] = None)`: Publishes a message onto the A2A messaging fabric. This is the primary method for sending data to agents.
-  - **Gateway-Development-Kit (GDK) Hooks:** These methods implement the `BaseGatewayComponent` abstract interface.
-    - `_start_listener()`: Starts the FastAPI/Uvicorn server.
-    - `_stop_listener()`: Stops the FastAPI/Uvicorn server.
-    - `_translate_external_input(...)`: Translates an incoming HTTP request (e.g., form data with files) into a structured A2A message (`List[ContentPart]`).
-    - `_send_update_to_external(...)`: Sends an intermediate status update from an agent back to the client via SSE.
-    - `_send_final_response_to_external(...)`: Sends the final A2A Task result to the client via SSE.
-    - `_send_error_to_external(...)`: Sends an error notification to the client via SSE.
+- **`WebUIBackendComponent(BaseGatewayComponent)`**: Main component class implementing the gateway functionality
+  - **Public Accessor Methods:**
+    - `get_sse_manager() -> SSEManager`: Returns SSE manager for real-time updates
+    - `get_session_manager() -> SessionManager`: Returns session manager
+    - `get_agent_registry() -> AgentRegistry`: Returns agent registry
+    - `get_core_a2a_service() -> CoreA2AService`: Returns core A2A service
+    - `get_shared_artifact_service() -> BaseArtifactService | None`: Returns artifact service
+    - `get_namespace() -> str`: Returns A2A namespace
+    - `get_gateway_id() -> str`: Returns unique gateway identifier
+  - **Core Methods:**
+    - `publish_a2a(topic: str, payload: dict, user_properties: dict | None = None)`: Publishes A2A messages
+  - **GDK Implementation Methods:**
+    - `_start_listener()`: Starts FastAPI server
+    - `_stop_listener()`: Stops FastAPI server
+    - `_translate_external_input(...)`: Converts HTTP requests to A2A messages
+    - `_send_update_to_external(...)`: Sends intermediate updates via SSE
+    - `_send_final_response_to_external(...)`: Sends final responses via SSE
+    - `_send_error_to_external(...)`: Sends error notifications via SSE
 
 #### dependencies.py
-**Purpose:** Defines FastAPI dependency injectors to access shared resources managed by the WebUIBackendComponent.
-**Import:** `from solace_agent_mesh.gateway.http_sse.dependencies import *`
+**Purpose:** FastAPI dependency injectors providing access to shared resources
+**Import:** `from solace_agent_mesh.gateway.http_sse.dependencies import get_sac_component, get_agent_registry, get_sse_manager, get_user_id`
 
 **Functions:**
-- `get_sac_component() -> WebUIBackendComponent`: Returns the main component instance.
-- `get_agent_registry() -> AgentRegistry`: Returns the shared agent registry.
-- `get_sse_manager() -> SSEManager`: Returns the SSE manager for real-time updates.
-- `get_session_manager() -> SessionManager`: Returns the session manager.
-- `get_user_id(request: Request) -> str`: Returns the current user's identity.
-- `get_publish_a2a_func() -> PublishFunc`: Returns the function for publishing A2A messages.
-- `get_core_a2a_service() -> CoreA2AService`: Returns the core A2A service.
-- `get_shared_artifact_service() -> Optional[BaseArtifactService]`: Returns the artifact service.
+- `get_sac_component() -> WebUIBackendComponent`: Returns main component instance
+- `get_agent_registry() -> AgentRegistry`: Returns agent registry
+- `get_sse_manager() -> SSEManager`: Returns SSE manager
+- `get_session_manager() -> SessionManager`: Returns session manager
+- `get_user_id(request: Request) -> str`: Returns current user identity
+- `get_publish_a2a_func() -> PublishFunc`: Returns A2A publishing function
+- `get_core_a2a_service() -> CoreA2AService`: Returns core A2A service
+- `get_shared_artifact_service() -> BaseArtifactService | None`: Returns artifact service
+- `get_db() -> Generator[Session, None, None]`: Returns database session
+- `ValidatedUserConfig(required_scopes: list[str])`: Dependency class for scope validation
 
 #### main.py
-**Purpose:** Defines the FastAPI application instance, mounts routers, and configures middleware.
+**Purpose:** FastAPI application instance with middleware, routing, and exception handling
 **Import:** `from solace_agent_mesh.gateway.http_sse.main import app, setup_dependencies`
 
 **Classes/Functions/Constants:**
-- **`app: FastAPI`**: The main FastAPI application instance.
-- **`setup_dependencies(component: WebUIBackendComponent, database_url: str = None)`**: Configures middleware, routers, and dependency injection based on the component instance.
+- **`app: FastAPI`**: Main FastAPI application instance
+- **`setup_dependencies(component: WebUIBackendComponent, database_url: str = None)`**: Configures middleware, routers, and dependency injection
+- **Exception Handlers:**
+  - `http_exception_handler()`: Handles HTTP exceptions with format detection
+  - `validation_exception_handler()`: Handles Pydantic validation errors
+  - `generic_exception_handler()`: Handles unexpected exceptions
 
 #### session_manager.py
-**Purpose:** Manages web user sessions and mapping to A2A Client IDs.
+**Purpose:** Manages web user sessions and mapping to A2A Client IDs
 **Import:** `from solace_agent_mesh.gateway.http_sse.session_manager import SessionManager`
 
 **Classes/Functions/Constants:**
-- **`SessionManager(secret_key: str, app_config: Dict[str, Any])`**: Manages user sessions and A2A identity mapping.
-  - `get_a2a_client_id(request: Request) -> str`: Returns the A2A client ID for the current request.
-  - `start_new_a2a_session(request: Request) -> str`: Creates a new A2A session ID.
-  - `ensure_a2a_session(request: Request) -> str`: Ensures a session ID exists, creating one if necessary.
-  - `store_auth_tokens(request: Request, access_token: str, refresh_token: Optional[str])`: Stores authentication tokens.
-  - `get_access_token(request: Request) -> Optional[str]`: Retrieves stored access token.
+- **`SessionManager(secret_key: str, app_config: Dict[str, Any])`**: Session management class
+  - `get_a2a_client_id(request: Request) -> str | None`: Returns A2A client ID
+  - `start_new_a2a_session(request: Request) -> str`: Creates new A2A session
+  - `ensure_a2a_session(request: Request) -> str`: Ensures session exists
+  - `store_auth_tokens(request: Request, access_token: str, refresh_token: str | None)`: Stores auth tokens
+  - `get_access_token(request: Request) -> str | None`: Retrieves access token
+  - `dep_get_client_id() -> Callable`: Returns FastAPI dependency callable
 
 #### sse_manager.py
-**Purpose:** Manages Server-Sent Event (SSE) connections for streaming task updates.
+**Purpose:** Manages Server-Sent Event connections for streaming task updates
 **Import:** `from solace_agent_mesh.gateway.http_sse.sse_manager import SSEManager`
 
 **Classes/Functions/Constants:**
-- **`SSEManager(max_queue_size: int, event_buffer: SSEEventBuffer)`**: Manages active SSE connections and distributes events.
-  - `create_sse_connection(task_id: str) -> asyncio.Queue`: Creates a new SSE connection queue for a task.
-  - `send_event(task_id: str, event_data: Dict[str, Any], event_type: str)`: Sends an event to all connections for a task.
-  - `close_all_for_task(task_id: str)`: Closes all SSE connections for a specific task.
-  - `close_all()`: Closes all active SSE connections.
+- **`SSEManager(max_queue_size: int, event_buffer: SSEEventBuffer)`**: SSE connection manager
+  - `create_sse_connection(task_id: str) -> asyncio.Queue`: Creates SSE connection queue
+  - `send_event(task_id: str, event_data: Dict[str, Any], event_type: str)`: Sends event to connections
+  - `close_all_for_task(task_id: str)`: Closes connections for specific task
+  - `close_all()`: Closes all active connections
 
 #### sse_event_buffer.py
-**Purpose:** A thread-safe buffer for holding early SSE events before a client connects.
+**Purpose:** Thread-safe buffer for holding early SSE events before client connection
 **Import:** `from solace_agent_mesh.gateway.http_sse.sse_event_buffer import SSEEventBuffer`
 
 **Classes/Functions/Constants:**
-- **`SSEEventBuffer(max_queue_size: int, max_age_seconds: int)`**: Manages buffering and cleanup of SSE events.
-  - `buffer_event(task_id: str, event: Dict[str, Any])`: Buffers an event for a given task ID.
-  - `get_and_remove_buffer(task_id: str) -> Optional[List[Dict[str, Any]]]`: Atomically retrieves and removes the event buffer for a task.
-  - `cleanup_stale_buffers()`: Removes all pending event buffers older than the max age.
+- **`SSEEventBuffer(max_queue_size: int, max_age_seconds: int)`**: Event buffering system
+  - `buffer_event(task_id: str, event: Dict[str, Any])`: Buffers event for task
+  - `get_and_remove_buffer(task_id: str) -> Optional[List[Dict[str, Any]]]`: Retrieves and removes buffer
+  - `cleanup_stale_buffers()`: Removes old buffers
 
 ### Subdirectory APIs
 
@@ -5950,7 +6038,7 @@ This design creates a clean separation of concerns, where the web layer (FastAPI
 ```
 
 #### components/
-**Purpose:** Contains specialized SAC components for message forwarding and visualization
+**Purpose:** Specialized SAC components for message forwarding and visualization
 **Key Exports:** `VisualizationForwarderComponent`, `TaskLoggerForwarderComponent`
 **Import Examples:**
 ```python
@@ -5959,7 +6047,7 @@ from solace_agent_mesh.gateway.http_sse.components.task_logger_forwarder import 
 ```
 
 #### repository/
-**Purpose:** Data access layer implementing the Repository pattern with SQLAlchemy ORM models
+**Purpose:** Data access layer implementing Repository pattern with SQLAlchemy ORM models
 **Key Exports:** Repository interfaces, implementations, domain entities, and SQLAlchemy models
 **Import Examples:**
 ```python
@@ -5970,7 +6058,7 @@ from solace_agent_mesh.gateway.http_sse.repository import (
 ```
 
 #### routers/
-**Purpose:** Defines FastAPI APIRouter modules for all REST API endpoints
+**Purpose:** FastAPI router modules defining REST API endpoints
 **Key Exports:** Router instances for agents, tasks, SSE, artifacts, auth, config, sessions, people, users, visualization
 **Import Examples:**
 ```python
@@ -5979,7 +6067,7 @@ from solace_agent_mesh.gateway.http_sse.routers.tasks import CancelTaskApiPayloa
 ```
 
 #### services/
-**Purpose:** Encapsulates business logic for domain-specific operations
+**Purpose:** Business logic layer for domain-specific operations
 **Key Exports:** `AgentCardService`, `TaskService`, `PeopleService`, `SessionService`, `FeedbackService`, `TaskLoggerService`
 **Import Examples:**
 ```python
@@ -5989,8 +6077,8 @@ from solace_agent_mesh.gateway.http_sse.services.people_service import PeopleSer
 ```
 
 #### shared/
-**Purpose:** Common utilities, constants, enums, and types used across all layers
-**Key Exports:** Authentication utilities, timestamp functions, enums, and type definitions
+**Purpose:** Common utilities, constants, enums, and exception handling
+**Key Exports:** Authentication utilities, timestamp functions, enums, exception handlers, and type definitions
 **Import Examples:**
 ```python
 from solace_agent_mesh.gateway.http_sse.shared import get_current_user, now_epoch_ms
@@ -6029,13 +6117,22 @@ app_config = {
         "type": "sql",
         "database_url": "sqlite:///./sessions.db"
     },
-    # ... other configuration parameters
+    # Task logging configuration
+    "task_logging": {
+        "enabled": True,
+        "log_status_updates": True,
+        "log_artifact_events": True
+    },
+    # Data retention configuration
+    "data_retention": {
+        "enabled": True,
+        "task_retention_days": 90,
+        "cleanup_interval_hours": 24
+    }
 }
 
-# Initialize the app
+# Initialize and run the app
 webui_app = WebUIBackendApp(app_info=app_config)
-
-# Run the app (this starts the FastAPI server)
 webui_app.run()
 ```
 
@@ -6047,7 +6144,9 @@ from solace_agent_mesh.gateway.http_sse.dependencies import (
     get_agent_registry,
     get_user_id,
     get_publish_a2a_func,
-    get_core_a2a_service
+    get_core_a2a_service,
+    get_sse_manager,
+    ValidatedUserConfig
 )
 from solace_agent_mesh.common.agent_registry import AgentRegistry
 
@@ -6057,7 +6156,8 @@ router = APIRouter()
 async def my_custom_endpoint(
     user_id: str = Depends(get_user_id),
     agent_registry: AgentRegistry = Depends(get_agent_registry),
-    publish_func = Depends(get_publish_a2a_func)
+    publish_func = Depends(get_publish_a2a_func),
+    user_config: dict = Depends(ValidatedUserConfig(["custom:endpoint:access"]))
 ):
     # Access discovered agents
     agents = agent_registry.get_all_agents()
@@ -6068,10 +6168,30 @@ async def my_custom_endpoint(
         payload={"method": "custom/request", "params": {"user": user_id}},
         user_properties={"clientId": user_id}
     )
+    
+    return {"agents": len(agents), "user": user_id}
+```
 
-    return
+### 3. Working with Sessions and Messages
 
-# content_hash: 36fae7ae6baa594185caf1a73710ca34cd626e1b3ea33f6a662bd08991e7196c
+```python
+from fastapi import Depends
+from sqlalchemy.orm import Session
+from solace_agent_mesh.gateway.http_sse.dependencies import (
+    get_db, get_session_business_service_optional
+)
+from solace_agent_mesh.gateway.http_sse.services.session_service import SessionService
+from solace_agent_mesh.gateway.http_sse.shared.enums import SenderType
+
+@router.post("/sessions/{session_id}/messages")
+async def add_message_to_session(
+    session_id: str,
+    message_text: str,
+    user_id: str = Depends(get_user_id),
+    db: Session = Depends(get_db),
+    session_service: SessionService = Depends(get_session_business_service_optional)
+):
+    if session_
 
 ================================================================================
 
@@ -6090,7 +6210,7 @@ The entities directory contains domain entities for the repository layer, provid
 - `message.py` - Message entity with content validation and sender type checking
 - `session.py` - Session entity with name management and access control
 - `session_history.py` - Composite entity combining sessions with their message history
-- `task.py` - Task entity for tracking user tasks and their status
+- `task.py` - Task entity for tracking user tasks and their status with token usage
 - `task_event.py` - Task event entity for tracking events related to tasks
 
 ## Developer API Reference
@@ -6258,17 +6378,21 @@ print(f"Total messages: {history.total_message_count}")
 ```
 
 ### task.py
-**Purpose:** Defines the Task domain entity for tracking user tasks
+**Purpose:** Defines the Task domain entity for tracking user tasks with token usage metrics
 **Import:** `from solace_agent_mesh.gateway.http_sse.repository.entities import Task`
 
 **Classes:**
-- `Task(id: str, user_id: str, start_time: int, end_time: int | None = None, status: str | None = None, initial_request_text: str | None = None)` - Task domain entity
+- `Task(id: str, user_id: str, start_time: int, end_time: int | None = None, status: str | None = None, initial_request_text: str | None = None, total_input_tokens: int | None = None, total_output_tokens: int | None = None, total_cached_input_tokens: int | None = None, token_usage_details: dict | None = None)` - Task domain entity with token usage tracking
   - `id: str` - Unique task identifier
   - `user_id: str` - User who owns the task
   - `start_time: int` - Task start timestamp
   - `end_time: int | None` - Optional task end timestamp
   - `status: str | None` - Optional task status
   - `initial_request_text: str | None` - Optional initial request text
+  - `total_input_tokens: int | None` - Total input tokens used
+  - `total_output_tokens: int | None` - Total output tokens generated
+  - `total_cached_input_tokens: int | None` - Total cached input tokens used
+  - `token_usage_details: dict | None` - Detailed token usage information
 
 **Usage Examples:**
 ```python
@@ -6283,13 +6407,17 @@ task = Task(
     initial_request_text="Help me with my order"
 )
 
-# Task with end time
-completed_task = Task(
+# Task with token usage tracking
+task_with_tokens = Task(
     id="task_124",
     user_id="user_456",
     start_time=1640995200000,
     end_time=1640995800000,
-    status="completed"
+    status="completed",
+    total_input_tokens=150,
+    total_output_tokens=300,
+    total_cached_input_tokens=50,
+    token_usage_details={"model": "gpt-4", "cost": 0.05}
 )
 ```
 
@@ -6333,8 +6461,6 @@ system_event = TaskEvent(
 )
 ```
 
-# content_hash: 7c248458b009f505d7f094fedaf55453845411d02dbd3d309cd14792e3356c6c
-
 ================================================================================
 
 ## Section 30: solace_agent_mesh/gateway/http_sse/repository/models/models_llm.txt
@@ -6342,25 +6468,25 @@ system_event = TaskEvent(
 **Source file:** `solace_agent_mesh/gateway/http_sse/repository/models/models_llm.txt`
 
 ## Quick Summary
-This directory contains SQLAlchemy ORM models for database persistence in the HTTP SSE gateway. It provides models for managing chat sessions, messages, tasks, task events, and user feedback with proper relationships and database schema definitions.
+This directory contains SQLAlchemy ORM models and Pydantic schemas for database persistence in the HTTP SSE gateway. It provides models for managing chat sessions, messages, tasks, task events, and user feedback with proper relationships and database schema definitions.
 
 ## Files Overview
-- `__init__.py` - Package initialization exposing all SQLAlchemy models
+- `__init__.py` - Package initialization exposing all SQLAlchemy and Pydantic models
 - `base.py` - SQLAlchemy declarative base configuration
 - `feedback_model.py` - FeedbackModel for storing user feedback on tasks
-- `message_model.py` - MessageModel for storing chat messages with session relationships
-- `session_model.py` - SessionModel for managing chat sessions with message relationships
+- `message_model.py` - MessageModel and Pydantic schemas for chat messages with session relationships
+- `session_model.py` - SessionModel and Pydantic schemas for managing chat sessions
 - `task_event_model.py` - TaskEventModel for storing A2A task events with task relationships
-- `task_model.py` - TaskModel for managing tasks with event relationships
+- `task_model.py` - TaskModel for managing tasks with event relationships and token usage tracking
 
 ## Developer API Reference
 
 ### __init__.py
-**Purpose:** Package entry point that exposes all SQLAlchemy models
-**Import:** `from solace_agent_mesh.gateway.http_sse.repository.models import Base, FeedbackModel, MessageModel, SessionModel, TaskEventModel, TaskModel`
+**Purpose:** Package entry point that exposes all SQLAlchemy models and Pydantic schemas
+**Import:** `from solace_agent_mesh.gateway.http_sse.repository.models import Base, MessageModel, SessionModel, CreateMessageModel, UpdateMessageModel, CreateSessionModel, UpdateSessionModel, TaskEventModel, TaskModel, FeedbackModel`
 
 **Constants/Variables:**
-- `__all__: List[str]` - Public API exports: ["Base", "FeedbackModel", "MessageModel", "SessionModel", "TaskEventModel", "TaskModel"]
+- `__all__: List[str]` - Public API exports including all models and schemas
 
 ### base.py
 **Purpose:** Provides the SQLAlchemy declarative base for all models
@@ -6395,7 +6521,7 @@ Base.metadata.create_all(engine)
 
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.repository.models import FeedbackModel
+from solace_agent_mesh.gateway.http_sse.repository.models.feedback_model import FeedbackModel
 from sqlalchemy.orm import sessionmaker
 
 # Create feedback
@@ -6417,8 +6543,8 @@ db_session.commit()
 ```
 
 ### message_model.py
-**Purpose:** SQLAlchemy model for storing chat messages with session relationships
-**Import:** `from solace_agent_mesh.gateway.http_sse.repository.models.message_model import MessageModel`
+**Purpose:** SQLAlchemy model and Pydantic schemas for storing chat messages with session relationships
+**Import:** `from solace_agent_mesh.gateway.http_sse.repository.models.message_model import MessageModel, CreateMessageModel, UpdateMessageModel`
 
 **Classes:**
 - `MessageModel(Base)` - SQLAlchemy model for chat messages
@@ -6430,12 +6556,25 @@ db_session.commit()
   - `sender_name: Column[String]` - Name of message sender (max 255 chars)
   - `session: relationship` - SQLAlchemy relationship to SessionModel
 
+- `CreateMessageModel(BaseModel)` - Pydantic model for creating messages
+  - `id: str` - Message identifier
+  - `session_id: str` - Session identifier
+  - `message: str` - Message content
+  - `sender_type: str` - Sender type
+  - `sender_name: str` - Sender name
+  - `created_time: int` - Creation timestamp
+
+- `UpdateMessageModel(BaseModel)` - Pydantic model for updating messages
+  - `message: str` - Updated message content
+  - `sender_type: str` - Updated sender type
+  - `sender_name: str` - Updated sender name
+
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.repository.models import MessageModel
+from solace_agent_mesh.gateway.http_sse.repository.models.message_model import MessageModel, CreateMessageModel
 from sqlalchemy.orm import sessionmaker
 
-# Create a new message
+# Create using SQLAlchemy model
 message = MessageModel(
     id="msg_123",
     session_id="session_456",
@@ -6444,16 +6583,20 @@ message = MessageModel(
     sender_name="John Doe"
 )
 
-# Add to database session
-Session = sessionmaker(bind=engine)
-db_session = Session()
-db_session.add(message)
-db_session.commit()
+# Create using Pydantic model
+create_data = CreateMessageModel(
+    id="msg_124",
+    session_id="session_456",
+    message="How are you?",
+    sender_type="user",
+    sender_name="John Doe",
+    created_time=1640995200000
+)
 ```
 
 ### session_model.py
-**Purpose:** SQLAlchemy model for managing chat sessions with message relationships
-**Import:** `from solace_agent_mesh.gateway.http_sse.repository.models.session_model import SessionModel`
+**Purpose:** SQLAlchemy model and Pydantic schemas for managing chat sessions with message relationships
+**Import:** `from solace_agent_mesh.gateway.http_sse.repository.models.session_model import SessionModel, CreateSessionModel, UpdateSessionModel`
 
 **Classes:**
 - `SessionModel(Base)` - SQLAlchemy model for chat sessions
@@ -6465,12 +6608,25 @@ db_session.commit()
   - `updated_time: Column[BigInteger]` - Last update timestamp (auto-updated)
   - `messages: relationship` - SQLAlchemy relationship to MessageModel with cascade delete
 
+- `CreateSessionModel(BaseModel)` - Pydantic model for creating sessions
+  - `id: str` - Session identifier
+  - `name: str | None` - Optional session name
+  - `user_id: str` - User identifier
+  - `agent_id: str | None` - Optional agent identifier
+  - `created_time: int` - Creation timestamp
+  - `updated_time: int` - Update timestamp
+
+- `UpdateSessionModel(BaseModel)` - Pydantic model for updating sessions
+  - `name: str | None` - Optional updated session name
+  - `agent_id: str | None` - Optional updated agent identifier
+  - `updated_time: int` - Update timestamp
+
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.repository.models import SessionModel, MessageModel
+from solace_agent_mesh.gateway.http_sse.repository.models.session_model import SessionModel, CreateSessionModel
 from sqlalchemy.orm import sessionmaker
 
-# Create a new session
+# Create using SQLAlchemy model
 session = SessionModel(
     id="session_123",
     name="My Chat Session",
@@ -6478,11 +6634,15 @@ session = SessionModel(
     agent_id="agent_789"
 )
 
-# Add to database
-Session = sessionmaker(bind=engine)
-db_session = Session()
-db_session.add(session)
-db_session.commit()
+# Create using Pydantic model
+create_data = CreateSessionModel(
+    id="session_124",
+    name="Another Session",
+    user_id="user_456",
+    agent_id="agent_789",
+    created_time=1640995200000,
+    updated_time=1640995200000
+)
 
 # Access related messages
 messages = session.messages  # Returns list of MessageModel instances
@@ -6505,7 +6665,7 @@ messages = session.messages  # Returns list of MessageModel instances
 
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.repository.models import TaskEventModel
+from solace_agent_mesh.gateway.http_sse.repository.models.task_event_model import TaskEventModel
 from sqlalchemy.orm import sessionmaker
 
 # Create a task event
@@ -6527,7 +6687,7 @@ db_session.commit()
 ```
 
 ### task_model.py
-**Purpose:** SQLAlchemy model for managing tasks with event relationships
+**Purpose:** SQLAlchemy model for managing tasks with event relationships and token usage tracking
 **Import:** `from solace_agent_mesh.gateway.http_sse.repository.models.task_model import TaskModel`
 
 **Classes:**
@@ -6538,20 +6698,28 @@ db_session.commit()
   - `end_time: Column[BigInteger]` - Optional task end timestamp
   - `status: Column[String]` - Optional task status
   - `initial_request_text: Column[Text]` - Optional initial request text (indexed)
+  - `total_input_tokens: Column[Integer]` - Optional total input tokens used
+  - `total_output_tokens: Column[Integer]` - Optional total output tokens used
+  - `total_cached_input_tokens: Column[Integer]` - Optional total cached input tokens
+  - `token_usage_details: Column[JSON]` - Optional detailed token usage information
   - `events: relationship` - SQLAlchemy relationship to TaskEventModel with cascade delete
 
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.repository.models import TaskModel, TaskEventModel
+from solace_agent_mesh.gateway.http_sse.repository.models.task_model import TaskModel
 from sqlalchemy.orm import sessionmaker
 
-# Create a new task
+# Create a new task with token tracking
 task = TaskModel(
     id="task_123",
     user_id="user_456",
     start_time=1640995200000,
     status="in_progress",
-    initial_request_text="Please help me with this task"
+    initial_request_text="Please help me with this task",
+    total_input_tokens=150,
+    total_output_tokens=300,
+    total_cached_input_tokens=50,
+    token_usage_details={"model": "gpt-4", "breakdown": {"reasoning": 200, "response": 100}}
 )
 
 # Add to database
@@ -6563,8 +6731,6 @@ db_session.commit()
 # Access related events
 events = task.events  # Returns list of TaskEventModel instances
 ```
-
-# content_hash: 80841a219f916e713c4860e24258300f49281e26bf6ad3892425339b4bf7f72d
 
 ================================================================================
 
@@ -6617,6 +6783,7 @@ The repository directory implements the data access layer for the HTTP SSE gatew
 **Classes:**
 - `ISessionRepository(ABC)` - Abstract interface for session data operations
   - `find_by_user(user_id: UserId, pagination: PaginationInfo | None = None) -> list[Session]` - Find all sessions for a user
+  - `count_by_user(user_id: UserId) -> int` - Count total sessions for a user
   - `find_user_session(session_id: SessionId, user_id: UserId) -> Session | None` - Find specific user session
   - `save(session: Session) -> Session` - Save or update a session
   - `delete(session_id: SessionId, user_id: UserId) -> bool` - Delete user session
@@ -6633,9 +6800,11 @@ The repository directory implements the data access layer for the HTTP SSE gatew
   - `find_by_id(task_id: str) -> Task | None` - Find a task by its ID
   - `find_by_id_with_events(task_id: str) -> tuple[Task, list[TaskEvent]] | None` - Find a task with all its events
   - `search(user_id: UserId, start_date: int | None = None, end_date: int | None = None, search_query: str | None = None, pagination: PaginationParams | None = None) -> list[Task]` - Search for tasks with filters
+  - `delete_tasks_older_than(cutoff_time_ms: int, batch_size: int) -> int` - Delete tasks older than cutoff time
 
 - `IFeedbackRepository(ABC)` - Abstract interface for feedback data operations
   - `save(feedback: Feedback) -> Feedback` - Save feedback
+  - `delete_feedback_older_than(cutoff_time_ms: int, batch_size: int) -> int` - Delete feedback older than cutoff time
 
 #### message_repository.py
 **Purpose:** SQLAlchemy implementation of message repository interface
@@ -6647,7 +6816,7 @@ The repository directory implements the data access layer for the HTTP SSE gatew
   - `find_by_session(session_id: SessionId, pagination: PaginationInfo | None = None) -> list[Message]` - Find messages in session with pagination
   - `save(message: Message) -> Message` - Save or update message in database
   - `delete_by_session(session_id: SessionId) -> bool` - Delete all messages in session
-  - `_model_to_entity(model: MessageModel) -> Message` - Convert SQLAlchemy model to domain entity
+  - `_convert_model_to_entity(model: MessageModel) -> Message` - Convert SQLAlchemy model to domain entity
 
 #### session_repository.py
 **Purpose:** SQLAlchemy implementation of session repository interface
@@ -6657,11 +6826,11 @@ The repository directory implements the data access layer for the HTTP SSE gatew
 - `SessionRepository(ISessionRepository)` - SQLAlchemy session repository implementation
   - `__init__(db: DBSession)` - Initialize with database session
   - `find_by_user(user_id: UserId, pagination: PaginationInfo | None = None) -> list[Session]` - Find user sessions with pagination
+  - `count_by_user(user_id: UserId) -> int` - Count total sessions for a user
   - `find_user_session(session_id: SessionId, user_id: UserId) -> Session | None` - Find specific user session
   - `save(session: Session) -> Session` - Save or update session in database
   - `delete(session_id: SessionId, user_id: UserId) -> bool` - Delete user session
   - `find_user_session_with_messages(session_id: SessionId, user_id: UserId, pagination: PaginationInfo | None = None) -> tuple[Session, list[Message]] | None` - Find session with messages
-  - `_model_to_entity(model: SessionModel) -> Session` - Convert session model to entity
   - `_message_model_to_entity(model: MessageModel) -> Message` - Convert message model to entity
 
 #### feedback_repository.py
@@ -6672,6 +6841,7 @@ The repository directory implements the data access layer for the HTTP SSE gatew
 - `FeedbackRepository(IFeedbackRepository)` - SQLAlchemy feedback repository implementation
   - `__init__(db: DBSession)` - Initialize with database session
   - `save(feedback: Feedback) -> Feedback` - Save feedback to database
+  - `delete_feedback_older_than(cutoff_time_ms: int, batch_size: int) -> int` - Delete feedback older than cutoff time using batch deletion
   - `_model_to_entity(model: FeedbackModel) -> Feedback` - Convert SQLAlchemy model to domain entity
 
 #### task_repository.py
@@ -6686,6 +6856,7 @@ The repository directory implements the data access layer for the HTTP SSE gatew
   - `find_by_id(task_id: str) -> Task | None` - Find a task by its ID
   - `find_by_id_with_events(task_id: str) -> tuple[Task, list[TaskEvent]] | None` - Find a task with all its events
   - `search(user_id: UserId, start_date: int | None = None, end_date: int | None = None, search_query: str | None = None, pagination: PaginationParams | None = None) -> list[Task]` - Search for tasks with filters
+  - `delete_tasks_older_than(cutoff_time_ms: int, batch_size: int) -> int` - Delete tasks older than cutoff time using batch deletion
   - `_task_model_to_entity(model: TaskModel) -> Task` - Convert SQLAlchemy task model to domain entity
   - `_event_model_to_entity(model: TaskEventModel) -> TaskEvent` - Convert SQLAlchemy event model to domain entity
 
@@ -6753,6 +6924,9 @@ saved_session = session_repo.save(session)
 # Find user sessions with pagination
 pagination = PaginationInfo(page=1, page_size=10)
 user_sessions = session_repo.find_by_user("user_456", pagination)
+
+# Count total sessions for user
+total_sessions = session_repo.count_by_user("user_456")
 
 # Find specific session
 found_session = session_repo.find_user_session("session_123", "user_456")
@@ -6830,10 +7004,12 @@ if result:
     print(f"Task {task.id} has {len(events)} events")
 
 # Search tasks
+from solace_agent_mesh.gateway.http_sse.shared.types import PaginationParams
+pagination_params = PaginationParams(page=1, page_size=10)
 tasks = task_repo.search(
     user_id="user_456",
     search_query="order",
-    pagination=pagination
+    pagination=pagination_params
 )
 ```
 
@@ -6899,32 +7075,7 @@ class ChatService:
         self.session_repo = session_repo
         self.message_repo = message_repo
         self.task_repo = task_repo
-        self.feedback_repo = feedback_repo
-    
-    def create_chat_session(self, user_id: str, name: str) -> Session:
-        session = Session(
-            id=f"session_{int(time.time())}",
-            user_id=user_id,
-            name=name,
-            created_time=int(time.time() * 1000)
-        )
-        return self.session_repo.save(session)
-    
-    def add_message(self, session_id: str, content: str, sender_type: SenderType) -> Message:
-        message = Message(
-            id=f"msg_{int(time.time())}",
-            session_id=session_id,
-            message=content,
-            sender_type=sender_type,
-            sender_name="User" if sender_type == SenderType.USER else "Agent",
-            created_time=int(time.time() * 1000)
-        )
-        return self.message_repo.save(message)
-
-# Usage with dependency injection
-chat_service = ChatService(session_repo, message_repo, task_
-
-# content_hash: dc446df0b17032af46e4d755343db0c2405a92335796bcef6469c6bfb18fd78e
+        self.feedback_
 
 ================================================================================
 
@@ -6964,11 +7115,9 @@ The `dto` directory contains Data Transfer Objects (DTOs) for API contract defin
 **Import Examples:**
 ```python
 from solace_agent_mesh.gateway.http_sse.routers.dto.requests import (
-    GetSessionsRequest,
     GetSessionRequest,
     GetSessionHistoryRequest,
-    UpdateSessionRequest,
-    DeleteSessionRequest
+    UpdateSessionRequest
 )
 ```
 
@@ -6994,9 +7143,9 @@ from solace_agent_mesh.gateway.http_sse.routers.dto import requests, responses
 
 # Or import specific DTOs directly
 from solace_agent_mesh.gateway.http_sse.routers.dto.requests import (
-    GetSessionsRequest,
-    UpdateSessionRequest,
-    DeleteSessionRequest
+    GetSessionRequest,
+    GetSessionHistoryRequest,
+    UpdateSessionRequest
 )
 from solace_agent_mesh.gateway.http_sse.routers.dto.responses import (
     SessionResponse,
@@ -7009,25 +7158,35 @@ from solace_agent_mesh.gateway.http_sse.routers.dto.responses import (
 
 ```python
 from solace_agent_mesh.gateway.http_sse.routers.dto.requests import (
-    GetSessionsRequest,
     GetSessionRequest,
-    UpdateSessionRequest,
-    DeleteSessionRequest
+    GetSessionHistoryRequest,
+    UpdateSessionRequest
 )
 from pydantic import ValidationError
 
-# Create a paginated request for getting sessions
-def get_user_sessions(user_id: str, page: int = 1, page_size: int = 10):
+# Create a request to get a specific session
+def get_session(session_id: str, user_id: str):
     try:
-        request = GetSessionsRequest(
-            user_id=user_id,
-            pagination={"page": page, "size": page_size},
-            sort={"field": "created_at", "direction": "desc"},
-            filters=[{"field": "status", "operator": "eq", "value": "active"}]
+        request = GetSessionRequest(
+            session_id=session_id,
+            user_id=user_id
         )
         return request
     except ValidationError as e:
         print(f"Invalid request parameters: {e}")
+        return None
+
+# Create a request to get session history with pagination
+def get_session_history(session_id: str, user_id: str, page: int = 1, size: int = 20):
+    try:
+        request = GetSessionHistoryRequest(
+            session_id=session_id,
+            user_id=user_id,
+            pagination={"page": page, "size": size}
+        )
+        return request
+    except ValidationError as e:
+        print(f"Validation failed: {e}")
         return None
 
 # Create a request to update session name
@@ -7042,13 +7201,6 @@ def update_session_name(session_id: str, user_id: str, new_name: str):
     except ValidationError as e:
         print(f"Validation failed: {e}")
         return None
-
-# Create a request to delete a session
-def delete_session(session_id: str, user_id: str):
-    return DeleteSessionRequest(
-        session_id=session_id,
-        user_id=user_id
-    )
 ```
 
 ### 3. Working with Response DTOs
@@ -7100,49 +7252,71 @@ def create_session_list_response(sessions: list, total: int) -> SessionListRespo
 ```python
 from fastapi import APIRouter, HTTPException
 from solace_agent_mesh.gateway.http_sse.routers.dto.requests import (
-    GetSessionsRequest,
+    GetSessionRequest,
+    GetSessionHistoryRequest,
     UpdateSessionRequest
 )
 from solace_agent_mesh.gateway.http_sse.routers.dto.responses import (
     SessionResponse,
+    MessageResponse,
     SessionListResponse
 )
 
 router = APIRouter()
 
-@router.get("/sessions")
-async def get_sessions(
-    user_id: str,
-    page: int = 1,
-    size: int = 10
-) -> SessionListResponse:
-    """Get user sessions with pagination"""
+@router.get("/sessions/{session_id}")
+async def get_session(session_id: str, user_id: str) -> SessionResponse:
+    """Get a specific session"""
     
     # Create and validate request DTO
-    request = GetSessionsRequest(
+    request = GetSessionRequest(
+        session_id=session_id,
+        user_id=user_id
+    )
+    
+    # Fetch data (mock implementation)
+    session_data = fetch_session(request)
+    
+    # Return structured response with automatic timestamp conversion
+    return SessionResponse(
+        id=session_data["id"],
+        user_id=session_data["user_id"],
+        name=session_data["name"],
+        created_time=session_data["created_time"]
+    )
+
+@router.get("/sessions/{session_id}/history")
+async def get_session_history(
+    session_id: str,
+    user_id: str,
+    page: int = 1,
+    size: int = 20
+) -> list[MessageResponse]:
+    """Get session message history"""
+    
+    # Validate request using DTO
+    request = GetSessionHistoryRequest(
+        session_id=session_id,
         user_id=user_id,
         pagination={"page": page, "size": size}
     )
     
-    # Fetch data (mock implementation)
-    sessions_data = fetch_user_sessions(request)
+    # Fetch messages (mock implementation)
+    messages_data = fetch_session_messages(request)
     
-    # Create response DTOs
-    session_responses = [
-        SessionResponse(
-            id=session["id"],
-            user_id=session["user_id"],
-            name=session["name"],
-            created_time=session["created_time"]
+    # Return response DTOs with automatic field aliasing
+    return [
+        MessageResponse(
+            id=msg["id"],
+            session_id=msg["session_id"],
+            message=msg["message"],
+            sender_type=msg["sender_type"],
+            sender_name=msg["sender_name"],
+            message_type=msg["message_type"],
+            created_time=msg["created_time"]
         )
-        for session in sessions_data["sessions"]
+        for msg in messages_data
     ]
-    
-    # Return structured response with automatic timestamp conversion
-    return SessionListResponse(
-        sessions=session_responses,
-        total_count=sessions_data["total"]
-    )
 
 @router.put("/sessions/{session_id}")
 async def update_session(
@@ -7178,7 +7352,8 @@ async def update_session(
 ### 5. JSON Serialization with Automatic Timestamp Conversion
 
 ```python
-from solace_agent_mesh.gateway.http_sse.routers.dto.responses import SessionResponse
+from solace_agent_mesh.gateway.http_sse.routers.dto.responses import SessionResponse, MessageResponse
+from solace_agent_mesh.gateway.http_sse.shared.enums import MessageType, SenderType
 import json
 
 # Create a session response
@@ -7201,14 +7376,57 @@ print(json_output)
 #   "updatedTime": "2022-01-01T00:01:00Z"
 # }
 
-# Get dict with converted timestamps
-dict_output = session.model_dump()
-print(dict_output["createdTime"])  # "2022-01-01T00:00:00Z"
+# Create a message response with field aliasing
+message = MessageResponse(
+    id="msg_789",
+    session_id="sess_123",
+    message="Hello world",
+    sender_type=SenderType.USER,
+    sender_name="John Doe",
+    message_type=MessageType.TEXT,
+    created_time=1640995200000
+)
+
+# Get dict with converted timestamps and aliased fields
+dict_output = message.model_dump()
+print(dict_output["sessionId"])  # "sess_123" (camelCase alias)
+print(dict_output["senderType"])  # SenderType.USER (camelCase alias)
+print(dict_output["createdTime"])  # "2022-01-01T00:00:00Z" (converted timestamp)
+```
+
+### 6. Custom Response Classes Using Base
+
+```python
+from solace_agent_mesh.gateway.http_sse.routers.dto.responses.base_responses import BaseTimestampResponse
+
+class CustomResponse(BaseTimestampResponse):
+    """Custom response with automatic timestamp handling"""
+    name: str
+    status: str
+    created_time: int
+    last_accessed: int | None = None
+    
+    class Config:
+        # Add field aliases if needed
+        alias_generator = lambda field_name: ''.join(
+            word.capitalize() if i > 0 else word 
+            for i, word in enumerate(field_name.split('_'))
+        )
+
+# Usage
+custom_response = CustomResponse(
+    name="Test Item",
+    status="active",
+    created_time=1640995200000,
+    last_accessed=1640995300000
+)
+
+# Automatic timestamp conversion in JSON
+json_data = custom_response.model_dump_json()
+# Fields like created_time become ISO strings automatically
 ```
 
 This comprehensive guide shows how the `dto` directory provides a complete type-safe API contract system with automatic validation for requests and structured responses with timestamp conversion for the HTTP SSE gateway.
-
-# content_hash: 530e6b99d1e0adcdc9c75118a3c9249ca6a5e0dda321a6087121acff1fe9f7e4
 
 ================================================================================
 
@@ -7223,56 +7441,53 @@ This directory contains request Data Transfer Objects (DTOs) for API endpoints, 
 
 ## Files Overview
 - `__init__.py` - Exports all session-related request DTOs for easy importing
-- `session_requests.py` - Defines request DTOs for session CRUD operations (get, update, delete)
+- `session_requests.py` - Defines request DTOs for session CRUD operations (get, update, history retrieval)
 
 ## Developer API Reference
 
 ### __init__.py
 **Purpose:** Provides centralized imports for all request DTOs
-**Import:** `from solace_agent_mesh.gateway.http_sse.routers.dto.requests import GetSessionsRequest, GetSessionRequest, GetSessionHistoryRequest, UpdateSessionRequest, DeleteSessionRequest`
+**Import:** `from solace_agent_mesh.gateway.http_sse.routers.dto.requests import GetSessionRequest, GetSessionHistoryRequest, UpdateSessionRequest`
 
 **Usage Examples:**
 ```python
 # Import all session request DTOs
 from solace_agent_mesh.gateway.http_sse.routers.dto.requests import (
-    GetSessionsRequest,
     GetSessionRequest,
     GetSessionHistoryRequest,
-    UpdateSessionRequest,
-    DeleteSessionRequest
+    UpdateSessionRequest
 )
 ```
 
 ### session_requests.py
 **Purpose:** Defines Pydantic models for session-related API request validation
-**Import:** `from solace_agent_mesh.gateway.http_sse.routers.dto.requests.session_requests import GetSessionsRequest, GetSessionRequest, GetSessionHistoryRequest, UpdateSessionRequest, DeleteSessionRequest`
+**Import:** `from solace_agent_mesh.gateway.http_sse.routers.dto.requests.session_requests import GetSessionRequest, GetSessionHistoryRequest, UpdateSessionRequest`
 
 **Classes:**
-- `GetSessionsRequest(user_id: UserId, pagination: Optional[PaginationInfo] = None, sort: Optional[SortInfo] = None, filters: Optional[List[FilterInfo]] = None)` - Request DTO for retrieving multiple sessions with optional pagination, sorting, and filtering
 - `GetSessionRequest(session_id: SessionId, user_id: UserId)` - Request DTO for retrieving a specific session by ID
 - `GetSessionHistoryRequest(session_id: SessionId, user_id: UserId, pagination: Optional[PaginationInfo] = None)` - Request DTO for retrieving session message history with optional pagination
 - `UpdateSessionRequest(session_id: SessionId, user_id: UserId, name: str)` - Request DTO for updating session details with validation (name must be 1-255 characters)
-- `DeleteSessionRequest(session_id: SessionId, user_id: UserId)` - Request DTO for deleting a session
 
 **Usage Examples:**
 ```python
 from solace_agent_mesh.gateway.http_sse.routers.dto.requests.session_requests import (
-    GetSessionsRequest,
     GetSessionRequest,
+    GetSessionHistoryRequest,
     UpdateSessionRequest
 )
-
-# Create a request to get all sessions for a user
-get_sessions_req = GetSessionsRequest(
-    user_id="user123",
-    pagination={"page": 1, "size": 10},
-    sort={"field": "created_at", "direction": "desc"}
-)
+from pydantic import ValidationError
 
 # Create a request to get a specific session
 get_session_req = GetSessionRequest(
     session_id="session456",
     user_id="user123"
+)
+
+# Create a request to get session history with pagination
+get_history_req = GetSessionHistoryRequest(
+    session_id="session456",
+    user_id="user123",
+    pagination={"page": 1, "size": 20}
 )
 
 # Create a request to update a session name
@@ -7282,14 +7497,24 @@ update_req = UpdateSessionRequest(
     name="My Updated Session"
 )
 
-# Validate request data
+# Validate request data from dictionary
+request_data = {
+    "session_id": "session789",
+    "user_id": "user456",
+    "name": "New Session Name"
+}
+
 try:
     validated_request = UpdateSessionRequest(**request_data)
+    print(f"Valid request: {validated_request}")
 except ValidationError as e:
     print(f"Validation failed: {e}")
-```
 
-# content_hash: 025b2c02a5649f16f491ead9e418bb96224f9e5443a6e6d34104eb90fa8d232f
+# Access validated fields
+print(f"Session ID: {update_req.session_id}")
+print(f"User ID: {update_req.user_id}")
+print(f"New name: {update_req.name}")
+```
 
 ================================================================================
 
@@ -7403,8 +7628,6 @@ session_list = SessionListResponse(
 json_output = message.model_dump_json()
 ```
 
-# content_hash: ed7205266a0eb2b2cb548d0c84fd44758cf1030524ffb144d08e9c82545fc4eb
-
 ================================================================================
 
 ## Section 35: solace_agent_mesh/gateway/http_sse/routers/routers_llm.txt
@@ -7450,9 +7673,13 @@ The `routers` directory contains FastAPI router modules that define the REST API
 
 #### artifacts.py
 **Purpose:** Manages session-specific artifacts via REST endpoints with versioning and metadata support
-**Import:** `from solace_agent_mesh.gateway.http_sse.routers.artifacts import router`
+**Import:** `from solace_agent_mesh.gateway.http_sse.routers.artifacts import router, ArtifactUploadResponse`
+
+**Classes:**
+- `ArtifactUploadResponse(BaseModel)` - Response model for artifact uploads with camelCase fields
 
 **Functions:**
+- `upload_artifact_with_session(upload_file: UploadFile, sessionId: str, filename: str, metadata_json: str) -> ArtifactUploadResponse` - Uploads artifact with session management
 - `list_artifact_versions(session_id: str, filename: str) -> List[int]` - Lists available versions for an artifact
 - `list_artifacts(session_id: str) -> List[ArtifactInfo]` - Lists all artifacts in a session with metadata
 - `get_latest_artifact(session_id: str, filename: str) -> StreamingResponse` - Downloads latest artifact version with embed resolution
@@ -7504,9 +7731,8 @@ The `routers` directory contains FastAPI router modules that define the REST API
 **Import:** `from solace_agent_mesh.gateway.http_sse.routers.sessions import router`
 
 **Functions:**
-- `create_new_session(request: FastAPIRequest) -> JSONRPCSuccessResponse` - Creates new session with optional persistence
-- `get_all_sessions(user: dict) -> SessionListResponse` - Lists user's sessions with pagination
-- `get_session(session_id: str, user: dict) -> SessionResponse` - Gets session details with authorization
+- `get_all_sessions(page_number: int, page_size: int, user: dict) -> PaginatedResponse[SessionResponse]` - Lists user's sessions with pagination
+- `get_session(session_id: str, user: dict) -> DataResponse[SessionResponse]` - Gets session details with authorization
 - `get_session_history(session_id: str, user: dict) -> List[MessageResponse]` - Gets session message history
 - `update_session_name(session_id: str, name: str, user: dict) -> SessionResponse` - Updates session name with validation
 - `delete_session(session_id: str, user: dict) -> None` - Deletes session with cascade notifications
@@ -7703,7 +7929,7 @@ import httpx
 import json
 from pathlib import Path
 
-# Upload an artifact with metadata
+# Upload an artifact with metadata using session-based endpoint
 async def upload_artifact_with_metadata(session_id: str, filename: str, file_path: Path, metadata: dict = None):
     files = {"upload_file": (filename, file_path.open("rb"))}
     data = {}
@@ -7719,18 +7945,7 @@ async def upload_artifact_with_metadata(session_id: str, filename: str, file_pat
         )
         return response.json()
 
-# List artifact versions
-async def list_artifact_versions(session_id: str, filename: str):
-    async with httpx.AsyncClient() as client:
-        response = await client.get(
-            f"http://localhost:8000/api/v1/artifacts/{session_id}/{filename}/versions"
-        )
-        return response.json()
-
-# Download specific artifact version
-async def download_
-
-# content_hash: 64b32e6d1d18dfcdecbe01d26324885e24f6abc4d8092a52493b339c8cb13872
+# Upload artifact with automatic session creation
 
 ================================================================================
 
@@ -7741,11 +7956,12 @@ async def download_
 # DEVELOPER GUIDE: services
 
 ## Quick Summary
-The `services` directory contains the business logic layer for the HTTP SSE Gateway. It provides high-level services for agent management (discovering and retrieving A2A agents), user feedback processing with database persistence and event publishing, user search via identity services, session management with database persistence, task logging to database, and A2A task operations like cancellation.
+The `services` directory contains the business logic layer for the HTTP SSE Gateway. It provides high-level services for agent management (discovering and retrieving A2A agents), user feedback processing with database persistence and event publishing, user search via identity services, session management with database persistence, task logging to database, data retention/cleanup, and A2A task operations like cancellation.
 
 ## Files Overview
 - `__init__.py` - Package initialization file marking the directory as a Python package
 - `agent_card_service.py` - Service for retrieving information about discovered A2A agents from the registry
+- `data_retention_service.py` - Service for automatic cleanup of old tasks and feedback based on retention policies
 - `feedback_service.py` - Service for processing and storing user feedback on chat messages with database and event publishing
 - `people_service.py` - Service for searching users via configured identity services
 - `session_service.py` - Service for managing chat sessions and messages with database persistence
@@ -7786,6 +8002,44 @@ if agent:
     print(f"Found agent: {agent.name}")
 else:
     print("Agent not found")
+```
+
+### data_retention_service.py
+**Purpose:** Service for automatically cleaning up old tasks, task events, and feedback based on configurable retention policies
+**Import:** `from solace_agent_mesh.gateway.http_sse.services.data_retention_service import DataRetentionService`
+
+**Classes:**
+- `DataRetentionService(session_factory: Callable[[], DBSession] | None, config: Dict[str, Any])` - Service for automatic data cleanup based on retention policies
+  - `cleanup_old_data() -> None` - Main orchestration method for cleaning up old data, calls cleanup methods for tasks and feedback
+
+**Constants/Variables:**
+- `MIN_RETENTION_DAYS: int` - Minimum retention period (7 days)
+- `MIN_CLEANUP_INTERVAL_HOURS: int` - Minimum cleanup interval (1 hour)
+- `MIN_BATCH_SIZE: int` - Minimum batch size for deletion (1)
+- `MAX_BATCH_SIZE: int` - Maximum batch size for deletion (10000)
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.services.data_retention_service import DataRetentionService
+from sqlalchemy.orm import sessionmaker
+
+# Initialize with database session factory and config
+session_factory = sessionmaker(bind=your_engine)
+config = {
+    "enabled": True,
+    "task_retention_days": 90,
+    "feedback_retention_days": 90,
+    "cleanup_interval_hours": 24,
+    "batch_size": 1000
+}
+
+retention_service = DataRetentionService(
+    session_factory=session_factory,
+    config=config
+)
+
+# Run cleanup (typically called by scheduler)
+retention_service.cleanup_old_data()
 ```
 
 ### feedback_service.py
@@ -7857,54 +8111,50 @@ asyncio.run(search_users())
 **Import:** `from solace_agent_mesh.gateway.http_sse.services.session_service import SessionService`
 
 **Classes:**
-- `SessionService(session_repository: ISessionRepository, message_repository: IMessageRepository, component: WebUIBackendComponent = None)` - Service for managing chat sessions and messages
+- `SessionService(component: WebUIBackendComponent = None)` - Service for managing chat sessions and messages
   - `is_persistence_enabled() -> bool` - Checks if the service is configured with a persistent backend
-  - `get_user_sessions(user_id: UserId, pagination: PaginationInfo = None) -> List[Session]` - Retrieves sessions for a user with optional pagination
-  - `get_session_details(session_id: SessionId, user_id: UserId) -> Optional[Session]` - Gets session details for a specific session
-  - `get_session_history(session_id: SessionId, user_id: UserId, pagination: PaginationInfo = None) -> Optional[SessionHistory]` - Gets session with messages
-  - `create_session(user_id: UserId, name: str = None, agent_id: str = None, session_id: str = None) -> Optional[Session]` - Creates a new session
-  - `update_session_name(session_id: SessionId, user_id: UserId, name: str) -> Optional[Session]` - Updates session name
-  - `delete_session_with_notifications(session_id: SessionId, user_id: UserId) -> bool` - Deletes session and notifies agents
-  - `add_message_to_session(session_id: SessionId, user_id: UserId, message: str, sender_type: SenderType, sender_name: str, agent_id: str = None, message_type: MessageType = MessageType.TEXT) -> Message` - Adds a message to a session
+  - `get_user_sessions(db: DbSession, user_id: UserId, pagination: PaginationParams | None = None) -> PaginatedResponse[Session]` - Retrieves paginated sessions for a user
+  - `get_session_details(db: DbSession, session_id: SessionId, user_id: UserId) -> Session | None` - Gets session details for a specific session
+  - `get_session_history(db: DbSession, session_id: SessionId, user_id: UserId, pagination: PaginationInfo | None = None) -> SessionHistory | None` - Gets session with messages
+  - `create_session(db: DbSession, user_id: UserId, name: str | None = None, agent_id: str | None = None, session_id: str | None = None) -> Optional[Session]` - Creates a new session
+  - `update_session_name(db: DbSession, session_id: SessionId, user_id: UserId, name: str) -> Session | None` - Updates session name
+  - `delete_session_with_notifications(db: DbSession, session_id: SessionId, user_id: UserId) -> bool` - Deletes session and notifies agents
+  - `add_message_to_session(db: DbSession, session_id: SessionId, user_id: UserId, message: str, sender_type: SenderType, sender_name: str, agent_id: str | None = None, message_type: MessageType = MessageType.TEXT) -> Message` - Adds a message to a session
 
 **Usage Examples:**
 ```python
 from solace_agent_mesh.gateway.http_sse.services.session_service import SessionService
-from solace_agent_mesh.gateway.http_sse.repository import ISessionRepository, IMessageRepository
 from solace_agent_mesh.gateway.http_sse.shared.enums import SenderType, MessageType
+from sqlalchemy.orm import Session as DbSession
 
-# Initialize with repositories
-session_repo = YourSessionRepository()  # Your implementation
-message_repo = YourMessageRepository()  # Your implementation
+# Initialize with component
 component = YourWebUIBackendComponent()  # Your component
+session_service = SessionService(component=component)
 
-session_service = SessionService(
-    session_repository=session_repo,
-    message_repository=message_repo,
-    component=component
-)
+# Use with database session
+with your_session_factory() as db:
+    # Create a new session
+    session = session_service.create_session(
+        db=db,
+        user_id="user123",
+        name="My Chat Session",
+        agent_id="assistant-agent"
+    )
 
-# Create a new session
-session = session_service.create_session(
-    user_id="user123",
-    name="My Chat Session",
-    agent_id="assistant-agent"
-)
+    # Add a message to the session
+    message = session_service.add_message_to_session(
+        db=db,
+        session_id=session.id,
+        user_id="user123",
+        message="Hello, how can you help me?",
+        sender_type=SenderType.USER,
+        sender_name="John Doe"
+    )
 
-# Add a message to the session
-message = session_service.add_message_to_session(
-    session_id=session.id,
-    user_id="user123",
-    message="Hello, how can you help me?",
-    sender_type=SenderType.USER,
-    sender_name="John Doe"
-)
-
-# Get user's sessions
-user_sessions = session_service.get_user_sessions("user123")
-
-# Get session history
-history = session_service.get_session_history(session.id, "user123")
+    # Get user's sessions with pagination
+    paginated_sessions = session_service.get_user_sessions(db, "user123")
+    
+    db.commit()
 ```
 
 ### task_logger_service.py
@@ -7999,8 +8249,6 @@ async def cancel_task_example():
 asyncio.run(cancel_task_example())
 ```
 
-# content_hash: 5d54e645e210c6ee2688b40e5feae5b491bdfebfbc538778c8634a1664b1b65d
-
 ================================================================================
 
 ## Section 37: solace_agent_mesh/gateway/http_sse/shared/shared_llm.txt
@@ -8010,24 +8258,29 @@ asyncio.run(cancel_task_example())
 # DEVELOPER GUIDE: shared
 
 ## Quick Summary
-The `shared` directory contains common utilities, constants, enums, and types used across all layers of the HTTP SSE gateway. It provides authentication helpers, timestamp utilities for database portability, enumerations for consistent values, and type definitions for better code clarity.
+The `shared` directory contains common utilities, constants, enums, types, and exception handling used across all layers of the HTTP SSE gateway. It provides authentication helpers, timestamp utilities, standardized exception handling, database utilities, pagination support, and response formatting for consistent API behavior.
 
 ## Files Overview
-- `__init__.py` - Exports main shared utilities and constants
+- `__init__.py` - Central exports for all shared utilities and components
 - `auth_utils.py` - Authentication utilities for FastAPI applications
-- `enums.py` - Enumerations for message types, task status, and validation errors
 - `timestamp_utils.py` - Epoch timestamp utilities matching Java backend patterns
+- `exceptions.py` - Generic web exceptions for HTTP/REST APIs
+- `error_dto.py` - Standardized error response DTOs
+- `exception_handlers.py` - FastAPI exception handlers for consistent HTTP error responses
+- `base_repository.py` - Base repository classes with proper transaction management
+- `pagination.py` - Pagination utilities for API responses
+- `database_exceptions.py` - Database exception handling and conversion
+- `database_helpers.py` - Database utility functions and custom types
+- `response_utils.py` - Standardized response formatting utilities
+- `enums.py` - Enumerations for message types, task status, and validation errors
 - `types.py` - Custom types and type aliases for better type safety
+- `utils.py` - Generic utility functions
 
 ## Developer API Reference
 
-### __init__.py
-**Purpose:** Central exports for shared utilities
-**Import:** `from solace_agent_mesh.gateway.http_sse.shared import get_current_user, now_epoch_ms, epoch_ms_to_iso8601`
-
 ### auth_utils.py
 **Purpose:** Provides authentication utilities for FastAPI controllers
-**Import:** `from solace_agent_mesh.gateway.http_sse.shared.auth_utils import get_current_user`
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import get_current_user`
 
 **Functions:**
 - `get_current_user(request: FastAPIRequest) -> dict` - Extracts authenticated user from request state, returns user info or anonymous default
@@ -8035,41 +8288,16 @@ The `shared` directory contains common utilities, constants, enums, and types us
 **Usage Examples:**
 ```python
 from fastapi import Depends
-from solace_agent_mesh.gateway.http_sse.shared.auth_utils import get_current_user
+from solace_agent_mesh.gateway.http_sse.shared import get_current_user
 
 @app.get("/protected")
 async def protected_endpoint(user: dict = Depends(get_current_user)):
     return {"user_id": user["id"], "name": user["name"]}
 ```
 
-### enums.py
-**Purpose:** Defines enumerations for consistent values across the application
-**Import:** `from solace_agent_mesh.gateway.http_sse.shared.enums import SenderType, TaskStatus, MessageType, ValidationErrorType`
-
-**Classes:**
-- `SenderType(str, Enum)` - Types of message senders (USER, AGENT, SYSTEM)
-- `TaskStatus(str, Enum)` - Task execution status (PENDING, RUNNING, COMPLETED, FAILED, CANCELLED)
-- `MessageType(str, Enum)` - Types of messages (TEXT, FILE, IMAGE, DOCUMENT)
-- `ValidationErrorType(str, Enum)` - Types of validation errors (REQUIRED_FIELD, INVALID_FORMAT, OUT_OF_RANGE, DUPLICATE_VALUE, BUSINESS_RULE)
-
-**Usage Examples:**
-```python
-from solace_agent_mesh.gateway.http_sse.shared.enums import SenderType, TaskStatus
-
-# Use in message creation
-message = {
-    "sender_type": SenderType.USER,
-    "content": "Hello"
-}
-
-# Use in task status updates
-if task.status == TaskStatus.COMPLETED:
-    send_notification()
-```
-
 ### timestamp_utils.py
 **Purpose:** Provides epoch timestamp utilities for database portability and timezone handling
-**Import:** `from solace_agent_mesh.gateway.http_sse.shared.timestamp_utils import now_epoch_ms, epoch_ms_to_iso8601, iso8601_to_epoch_ms`
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import now_epoch_ms, epoch_ms_to_iso8601, iso8601_to_epoch_ms`
 
 **Functions:**
 - `now_epoch_ms() -> int` - Get current time as milliseconds since epoch
@@ -8081,7 +8309,7 @@ if task.status == TaskStatus.COMPLETED:
 
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.shared.timestamp_utils import (
+from solace_agent_mesh.gateway.http_sse.shared import (
     now_epoch_ms, epoch_ms_to_iso8601, iso8601_to_epoch_ms
 )
 
@@ -8095,73 +8323,221 @@ iso_string = epoch_ms_to_iso8601(created_time)
 timestamp = iso8601_to_epoch_ms("2024-01-01T00:00:00Z")
 ```
 
-### types.py
-**Purpose:** Defines custom types and type aliases for better type safety
-**Import:** `from solace_agent_mesh.gateway.http_sse.shared.types import UserId, SessionId, Timestamp, PaginationInfo`
-
-**Type Aliases:**
-- `UserId: str` - User identifier type
-- `SessionId: str` - Session identifier type
-- `MessageId: str` - Message identifier type
-- `TaskId: str` - Task identifier type
-- `AgentId: str` - Agent identifier type
-- `JsonDict: dict[str, Any]` - Generic JSON dictionary
-- `Headers: dict[str, str]` - HTTP headers dictionary
-- `QueryParams: dict[str, str | list[str]]` - Query parameters dictionary
+### exceptions.py
+**Purpose:** Generic web exceptions for HTTP/REST APIs
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import ValidationError, EntityNotFoundError, EntityAlreadyExistsError`
 
 **Classes:**
-- `Timestamp(BaseModel)` - Standardized timestamp using epoch milliseconds
-  - `created_time: int` - Creation time in epoch milliseconds
-  - `updated_time: int | None` - Update time in epoch milliseconds
-- `LegacyTimestamp(BaseModel)` - Legacy datetime-based timestamps (deprecated)
-  - `created_at: datetime` - Creation datetime
-  - `updated_at: datetime | None` - Update datetime
-- `PaginationParams(BaseModel)` - Pagination parameters for list requests
-  - `page: int` - Current page number
-  - `page_size: int` - Items per page
-- `PaginationInfo(BaseModel)` - Pagination information for list responses
-  - `page: int` - Current page number
-  - `page_size: int` - Items per page
-  - `total_items: int` - Total number of items
-  - `total_pages: int` - Total number of pages
-  - `has_next: bool` - Whether there's a next page
-  - `has_previous: bool` - Whether there's a previous page
-- `SortInfo(BaseModel)` - Sorting information for list requests
-  - `field: str` - Field to sort by
-  - `direction: str` - Sort direction ("asc" or "desc")
-- `FilterInfo(BaseModel)` - Filtering information for list requests
-  - `field: str` - Field to filter on
-  - `operator: str` - Filter operator (eq, ne, gt, lt, gte, lte, contains, in)
-  - `value: Any` - Filter value
+- `WebUIBackendException(message: str, details: Optional[Dict[str, Any]] = None)` - Base exception for all web UI backend errors
+- `ValidationError(message: str, validation_details: Optional[Dict[str, List[str]]] = None, entity_type: Optional[str] = None, entity_identifier: Optional[str] = None)` - Exception for validation errors with field-level details
+- `EntityNotFoundError(entity_type: str, entity_id: str)` - Generic exception for when an entity is not found
+- `EntityAlreadyExistsError(entity_type: str, identifier: str, value: Any = None)` - Exception for when an entity already exists
+- `BusinessRuleViolationError(rule: str, message: str)` - Exception for business rule violations
+- `ConfigurationError(component: str, message: str)` - Exception for configuration-related errors
+- `DataIntegrityError(constraint: str, message: str)` - Exception for data integrity violations
+- `ExternalServiceError(service: str, message: str, status_code: Optional[int] = None)` - Exception for external service communication errors
+- `ValidationErrorBuilder()` - Builder for constructing ValidationError instances with fluent API
 
 **Usage Examples:**
 ```python
-from solace_agent_mesh.gateway.http_sse.shared.types import (
-    UserId, Timestamp, PaginationInfo, SortInfo
+from solace_agent_mesh.gateway.http_sse.shared import (
+    ValidationError, EntityNotFoundError, ValidationErrorBuilder
 )
 
-# Use type aliases for better type hints
-def get_user_messages(user_id: UserId) -> list[dict]:
-    pass
+# Simple validation error
+raise ValidationError("Invalid input data")
 
-# Use timestamp model
-timestamp = Timestamp(created_time=1704067200000, updated_time=None)
+# Entity not found
+raise EntityNotFoundError("User", "123")
 
-# Use pagination info
-pagination = PaginationInfo(
-    page=1,
-    page_size=20,
-    total_items=100,
-    total_pages=5,
-    has_next=True,
-    has_previous=False
-)
-
-# Use sort info
-sort = SortInfo(field="created_time", direction="desc")
+# Complex validation with builder
+error = ValidationError.builder() \
+    .message("Invalid user data") \
+    .validation_detail("email", ["Invalid email format"]) \
+    .entity_type("User") \
+    .build()
 ```
 
-# content_hash: 0e01d8b44ce0551cbe4260bd0f70e83c8fb4eeb696c696109fc2a97642e59df6
+### error_dto.py
+**Purpose:** Standardized error response DTOs for HTTP APIs
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import EventErrorDTO`
+
+**Classes:**
+- `EventErrorDTO(message: str, validationDetails: Optional[Dict[str, List[str]]] = None)` - Simplified and standardized error response format
+  - `create(message: str, validation_details: Optional[Dict[str, List[str]]] = None) -> EventErrorDTO` - Create a new EventErrorDTO
+  - `not_found(entity_type: str, entity_id: str) -> EventErrorDTO` - Create a 404 Not Found error
+  - `validation_error(message: str, validation_details: Dict[str, List[str]]) -> EventErrorDTO` - Create a validation error
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.shared import EventErrorDTO
+
+# Simple error
+error = EventErrorDTO.create("Something went wrong")
+
+# Not found error
+error = EventErrorDTO.not_found("User", "123")
+
+# Validation error
+error = EventErrorDTO.validation_error(
+    "Invalid data",
+    {"email": ["Invalid format"], "age": ["Must be positive"]}
+)
+```
+
+### exception_handlers.py
+**Purpose:** FastAPI exception handlers for consistent HTTP error responses
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import register_exception_handlers`
+
+**Functions:**
+- `register_exception_handlers(app)` - Register all exception handlers with a FastAPI app
+- `create_error_response(status_code: int, message: str, validation_details: dict = None) -> JSONResponse` - Create standardized error response
+
+**Usage Examples:**
+```python
+from fastapi import FastAPI
+from solace_agent_mesh.gateway.http_sse.shared import register_exception_handlers
+
+app = FastAPI()
+register_exception_handlers(app)
+```
+
+### base_repository.py
+**Purpose:** Base repository classes with proper transaction management
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import BaseRepository, PaginatedRepository, ValidationMixin`
+
+**Classes:**
+- `BaseRepository(model_class: Type[ModelType], entity_class: Type[EntityType])` - Abstract base class for repositories
+  - `create(session: Session, create_data: Dict[str, Any]) -> EntityType` - Create a new entity
+  - `get_by_id(session: Session, entity_id: Any) -> EntityType` - Get entity by ID
+  - `get_all(session: Session, limit: Optional[int] = None, offset: Optional[int] = None) -> List[EntityType]` - Get all entities
+  - `update(session: Session, entity_id: Any, update_data: Dict[str, Any]) -> EntityType` - Update an entity
+  - `delete(session: Session, entity_id: Any) -> None` - Delete an entity
+- `PaginatedRepository(model_class: Type[ModelType], entity_class: Type[EntityType])` - Base repository with enhanced pagination support
+  - `get_paginated(session: Session, page_number: int, page_size: int) -> tuple[List[EntityType], int]` - Get paginated results
+- `ValidationMixin` - Mixin for repositories that need validation logic
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.shared import BaseRepository
+from sqlalchemy.orm import Session
+
+class UserRepository(BaseRepository[UserModel, UserEntity]):
+    @property
+    def entity_name(self) -> str:
+        return "User"
+
+# Usage
+repo = UserRepository(UserModel, UserEntity)
+user = repo.create(session, {"name": "John", "email": "john@example.com"})
+```
+
+### pagination.py
+**Purpose:** Pagination utilities for API responses
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import PaginationParams, PaginatedResponse, DataResponse`
+
+**Classes:**
+- `PaginationParams(page_number: int = 1, page_size: int = 20)` - Request parameters for pagination
+  - `offset: int` - Calculate the offset for database queries
+- `PaginatedResponse[T](data: list[T], meta: Meta)` - Generic paginated response with data and metadata
+  - `create(data: list[T], total_count: int, pagination: PaginationParams) -> PaginatedResponse[T]` - Create paginated response
+- `DataResponse[T](data: T)` - Simple data response wrapper
+  - `create(data: T) -> DataResponse[T]` - Create data response
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.shared import PaginationParams, PaginatedResponse
+
+# Create pagination params
+pagination = PaginationParams(page_number=1, page_size=20)
+
+# Create paginated response
+response = PaginatedResponse.create(users, total_count=100, pagination=pagination)
+```
+
+### response_utils.py
+**Purpose:** Standardized response formatting utilities
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import create_data_response, create_paginated_response, StandardResponseMixin`
+
+**Functions:**
+- `create_data_response(data: T) -> DataResponse[T]` - Create a standardized data response
+- `create_paginated_response(data: List[T], total_count: int, pagination_params: PaginationParams) -> PaginatedResponse[T]` - Create a standardized paginated response
+- `create_success_response(message: str = "Success") -> DataResponse[Dict[str, str]]` - Create a standardized success response
+- `create_list_response(items: List[T]) -> DataResponse[List[T]]` - Create a standardized list response
+
+**Classes:**
+- `StandardResponseMixin` - Mixin class to add standard response methods to services or controllers
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.shared import create_data_response, create_paginated_response
+
+# Simple data response
+response = create_data_response({"id": 1, "name": "test"})
+
+# Paginated response
+response = create_paginated_response(users, 100, pagination_params)
+```
+
+### database_exceptions.py
+**Purpose:** Database exception handling and conversion
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import DatabaseExceptionHandler, handle_database_errors`
+
+**Classes:**
+- `DatabaseExceptionHandler` - Centralized handler for converting SQLAlchemy exceptions to domain exceptions
+  - `handle_integrity_error(e: IntegrityError, entity_type: str = "Resource") -> ValidationError` - Convert integrity constraint violations
+  - `handle_operational_error(e: OperationalError, entity_type: str = "Resource") -> DataIntegrityError` - Handle operational errors
+
+**Functions:**
+- `handle_database_errors(entity_type: str = "Resource")` - Convenience decorator for database exception handling
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.shared import handle_database_errors
+
+class UserRepository:
+    @handle_database_errors("User")
+    def create_user(self, session, data):
+        # Repository method implementation
+        pass
+```
+
+### database_helpers.py
+**Purpose:** Database utility functions and custom types
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import SimpleJSON`
+
+**Classes:**
+- `SimpleJSON(TypeDecorator)` - Simple JSON type using Text storage for all databases
+
+**Usage Examples:**
+```python
+from sqlalchemy import Column, String
+from solace_agent_mesh.gateway.http_sse.shared import SimpleJSON
+
+class MyModel(Base):
+    id = Column(String, primary_key=True)
+    metadata = Column(SimpleJSON)  # Stores JSON as text
+```
+
+### utils.py
+**Purpose:** Generic utility functions
+**Import:** `from solace_agent_mesh.gateway.http_sse.shared import generate_uuid, to_snake_case, to_pascal_case`
+
+**Functions:**
+- `generate_uuid() -> str` - Generate a UUID string for database storage
+- `to_snake_case(name: str) -> str` - Convert a string to snake_case
+- `to_pascal_case(name: str) -> str` - Convert a string to PascalCase
+
+**Usage Examples:**
+```python
+from solace_agent_mesh.gateway.http_sse.shared import generate_uuid, to_snake_case
+
+# Generate unique ID
+user_id = generate_uuid()
+
+# Convert naming
+snake_name = to_snake_case("User Name")  # "user_name"
+```
 
 ================================================================================
 
@@ -8215,246 +8591,9 @@ stim_data = create_stim_from_task_data(task, events)
 # Returns a dictionary with 'invocation_details' and 'invocation_flow' keys
 ```
 
-# content_hash: 7fdc4ad8bbcefb07ee40f84c438f988cda4fdfb812dab55c6a064d1b38b0c83f
-
 ================================================================================
 
-## Section 39: solace_agent_mesh/llm.txt
-
-**Source file:** `solace_agent_mesh/llm.txt`
-
-Here is the comprehensive developer guide for the `src` directory.
-
-## Quick Summary
-The `src` directory serves as the main source code root for the Solace AI Connector, containing four primary subsystems that work together to enable comprehensive AI agent communication and hosting. The `agent` directory provides a complete framework for hosting Google ADK agents with A2A protocol support, the `common` directory offers foundational A2A protocol infrastructure and utilities, the `core_a2a` directory provides a reusable service layer for core A2A operations, and the `gateway` directory implements various gateway patterns for external platform integration. These components work together to create a distributed AI agent ecosystem with real-time communication, task delegation, and multi-platform integration capabilities.
-
-## Files and Subdirectories Overview
-- **Direct files:**
-  - `__init__.py`: Empty package initialization file.
-- **Subdirectories:**
-  - `agent/`: Complete ADK agent hosting framework with A2A protocol integration and comprehensive tool library.
-  - `common/`: Foundational A2A protocol infrastructure, type systems, and client/server implementations.
-  - `core_a2a/`: Reusable service layer for core A2A interactions and agent registry operations.
-  - `gateway/`: Gateway framework with HTTP/SSE, Slack, and Webhook implementations for external platform integration.
-
-## Developer API Reference
-
-### Direct Files
-
-#### __init__.py
-**Purpose:** Standard Python package initializer. It allows the `src` directory and its subdirectories to be treated as a package.
-**Import:** `from src import agent, common, gateway`
-
-**Classes/Functions/Constants:**
-This file is empty and has no public interfaces.
-
-### Subdirectory APIs
-
-#### agent/
-**Purpose:** Provides a complete framework for hosting Google ADK agents with A2A protocol support and a comprehensive, extensible tool library.
-**Key Exports:** `SamAgentApp`, `SamAgentComponent`, `AppLlmAgent`, and a wide array of built-in tools for data analysis, web requests, multimedia processing, and inter-agent communication.
-**Import Examples:**
-```python
-from src.solace_agent_mesh.agent.sac.app import SamAgentApp
-from src.solace_agent_mesh.agent.sac.component import SamAgentComponent
-from src.solace_agent_mesh.agent.adk.app_llm_agent import AppLlmAgent
-from src.solace_agent_mesh.agent.tools.builtin_data_analysis_tools import query_data_with_sql
-from src.solace_agent_mesh.agent.tools.peer_agent_tool import PeerAgentTool
-from src.solace_agent_mesh.agent.tools.web_tools import web_request
-from src.solace_agent_mesh.agent.tools.image_tools import create_image_from_description
-```
-
-#### common/
-**Purpose:** Provides the foundational infrastructure for Agent-to-Agent (A2A) communication, including the core protocol, data types, message translation, and client/server implementations.
-**Key Exports:** A2A protocol functions, Pydantic type definitions (`Message`, `Task`, `AgentCard`), `A2AClient` for interacting with agents, `A2AServer` for building agents, and various utilities.
-**Import Examples:**
-```python
-from src.solace_agent_mesh.common.a2a_protocol import get_agent_request_topic
-from src.solace_agent_mesh.common.types import Message, Task, AgentCard, TextPart
-from src.solace_agent_mesh.common.client import A2AClient, A2ACardResolver
-from src.solace_agent_mesh.common.server import A2AServer, InMemoryTaskManager
-from src.solace_agent_mesh.common.agent_registry import AgentRegistry
-from src.solace_agent_mesh.common.utils.embeds import resolve_embeds_in_string
-```
-
-#### core_a2a/
-**Purpose:** Provides a reusable, decoupled service layer for core A2A interactions, handling task submission, cancellation, and agent discovery.
-**Key Exports:** `CoreA2AService` for managing A2A protocol logic without being tied to a specific gateway or messaging implementation.
-**Import Examples:**
-```python
-from src.solace_agent_mesh.core_a2a.service import CoreA2AService
-```
-
-#### gateway/
-**Purpose:** Provides a framework and multiple implementations for building gateways that bridge external platforms (like web UIs, Slack, or webhooks) with the A2A messaging system.
-**Key Exports:** `BaseGatewayApp` and `BaseGatewayComponent` for creating custom gateways, and concrete implementations like `WebUIBackendApp`, `SlackGatewayApp`, and `WebhookGatewayApp`.
-**Import Examples:**
-```python
-from src.solace_agent_mesh.gateway.base.app import BaseGatewayApp
-from src.solace_agent_mesh.gateway.http_sse.app import WebUIBackendApp
-from src.solace_agent_mesh.gateway.slack.app import SlackGatewayApp
-from src.solace_agent_mesh.gateway.webhook.app import WebhookGatewayApp
-from src.solace_agent_mesh.gateway.base.authorization_service import ConfigurableRbacAuthorizationService
-```
-
-## Complete Usage Guide
-This guide demonstrates how the different subdirectories within `src` work together to build a complete, distributed AI agent system.
-
-### 1. How to import and use functionality from subdirectories
-The following examples show how to import and instantiate components from each major subdirectory.
-
-```python
-# 1. Import from the 'agent' directory to create an AI agent
-from src.solace_agent_mesh.agent.sac.app import SamAgentApp
-
-# 2. Import from the 'common' and 'core_a2a' directories for protocol infrastructure
-from src.solace_agent_mesh.common.agent_registry import AgentRegistry
-from src.solace_agent_mesh.common.types import AgentCard, AgentCapabilities, AgentSkill
-from src.solace_agent_mesh.core_a2a.service import CoreA2AService
-
-# 3. Import from the 'gateway' directory to create interfaces
-from src.solace_agent_mesh.gateway.http_sse.app import WebUIBackendApp
-from src.solace_agent_mesh.gateway.slack.app import SlackGatewayApp
-from src.solace_agent_mesh.gateway.webhook.app import WebhookGatewayApp
-
-# 4. Import tools from the 'agent/tools' subdirectory
-from src.solace_agent_mesh.agent.tools.peer_agent_tool import PeerAgentTool
-from src.solace_agent_mesh.agent.tools.builtin_data_analysis_tools import query_data_with_sql
-```
-
-### 2. How different parts work together
-This section shows a step-by-step process for building a system, illustrating the synergy between the components.
-
-#### Step 1: Create an ADK-powered agent (`agent/`)
-First, define and configure an agent. This agent will automatically be equipped with a rich set of tools and A2A communication capabilities.
-
-```python
-# File: my_system.py
-from src.solace_agent_mesh.agent.sac.app import SamAgentApp
-
-# Configure the agent with all capabilities
-agent_config = {
-    "name": "data-analyst-agent",
-    "app_config": {
-        "namespace": "myorg/ai-agents",
-        "agent_name": "data_analyst",
-        "model": "gemini-1.5-pro",
-        "instruction": "You are a data analysis expert with access to SQL, charting, web tools, and peer collaboration.",
-        "agent_card": {
-            "description": "AI agent for comprehensive data analysis and reporting",
-            "capabilities": ["data_analysis", "web_research", "chart_generation", "peer_collaboration"]
-        },
-        "agent_card_publishing": {"interval_seconds": 30},
-        "agent_discovery": {"enabled": True},
-        "inter_agent_communication": {"allow_list": ["*"]}
-    }
-}
-
-# Create the agent app (in a real scenario, this is run by the SAC framework)
-agent_app = SamAgentApp(agent_config)
-```
-
-#### Step 2: Set Up A2A Protocol Infrastructure (`common/` and `core_a2a/`)
-Next, set up the core services that manage agent discovery and task routing. This is often handled by the gateway components but can be used directly.
-
-```python
-# File: my_system.py (continued)
-from src.solace_agent_mesh.common.agent_registry import AgentRegistry
-from src.solace_agent_mesh.common.types import AgentCard, AgentCapabilities, AgentSkill
-from src.solace_agent_mesh.core_a2a.service import CoreA2AService
-
-# Initialize a shared agent registry
-agent_registry = AgentRegistry()
-
-# Create the core A2A service, which uses the registry
-namespace = "myorg/ai-agents"
-a2a_service = CoreA2AService(agent_registry, namespace)
-
-# Manually register an agent's capabilities (this is usually done automatically by the agent itself)
-data_analyst_card = AgentCard(
-    name="data_analyst",
-    display_name="Data Analyst",
-    description="AI agent for data analysis",
-    url=f"a2a://{namespace}/data_analyst",
-    version="1.0.0",
-    capabilities=AgentCapabilities(streaming=True, pushNotifications=True),
-    skills=[AgentSkill(id="sql_analysis", name="SQL Data Analysis")]
-)
-a2a_service.process_discovery_message(data_analyst_card)
-```
-
-#### Step 3: Create Gateway Integrations (`gateway/`)
-Create one or more gateways to expose the agent(s) to external platforms.
-
-```python
-# File: my_system.py (continued)
-from src.solace_agent_mesh.gateway.http_sse.app import WebUIBackendApp
-from src.solace_agent_mesh.gateway.slack.app import SlackGatewayApp
-
-# Web UI Gateway for browser-based interactions
-webui_config = {
-    "name": "web-gateway",
-    "app_config": {
-        "namespace": "myorg/ai-agents",
-        "gateway_id": "web-ui-gateway",
-        "session_secret_key": "a-very-secret-key",
-        "fastapi_host": "0.0.0.0",
-        "fastapi_port": 8080,
-        "artifact_service": {"type": "local_file", "base_path": "./artifacts"}
-    }
-}
-webui_app = WebUIBackendApp(webui_config)
-
-# Slack Gateway for team collaboration
-slack_config = {
-    "name": "slack-gateway",
-    "app_config": {
-        "namespace": "myorg/ai-agents",
-        "gateway_id": "slack-gateway",
-        "slack_bot_token": "${SLACK_BOT_TOKEN}",
-        "slack_app_token": "${SLACK_APP_TOKEN}",
-        "default_agent_name": "data_analyst"
-    }
-}
-slack_app = SlackGatewayApp(slack_config)
-```
-
-### 3. Common usage patterns
-
-#### Pattern 1: Inter-Agent Communication
-An agent can use the `PeerAgentTool` (from `agent/tools/`) to delegate tasks to other agents, leveraging the `common/` protocol infrastructure.
-
-```python
-# This code would run within an agent's tool execution context.
-from src.solace_agent_mesh.agent.tools.peer_agent_tool import PeerAgentTool
-
-async def analyze_and_delegate_report(component, tool_context):
-    # Assume 'component' is the SamAgentComponent instance hosting the current agent.
-    
-    # Step 1: Perform local analysis (using another tool)
-    # ... analysis_result = await query_data_with_sql(...) ...
-
-    # Step 2: Delegate report generation to a specialist agent
-    peer_tool = PeerAgentTool(
-        target_agent_name="report_generator",
-        host_component=component
-    )
-    
-    report_result = await peer_tool.run_async(
-        args={
-            "task_description": "Generate a professional PDF report from this analysis",
-            "analysis_data": "artifact://analysis_result.json",
-            "report_format": "PDF"
-        },
-        tool_context=tool_context
-    )
-    
-    return report_result
-```
-
-================================================================================
-
-## Section 40: solace_agent_mesh/solace_agent_mesh_llm.txt
+## Section 39: solace_agent_mesh/solace_agent_mesh_llm.txt
 
 **Source file:** `solace_agent_mesh/solace_agent_mesh_llm.txt`
 
@@ -8818,8 +8957,6 @@ async def client_integration_example():
     async for response in client.send_task_streaming(task_payload):
         if hasattr(response.result, 'text_delta'):
             print(response.result.text_delta,
-
-# content_hash: 27bc99a5242522d19368828e93f2e0215296859bf55046750a360958cb652085
 
 ================================================================================
 
