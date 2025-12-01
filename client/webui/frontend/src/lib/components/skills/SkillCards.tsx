@@ -14,9 +14,10 @@ interface SkillCardsProps {
     skills: SkillSummary[];
     onUseInChat?: (skill: Skill) => void;
     onExport?: (skill: Skill) => void;
+    onViewVersions?: (skill: SkillSummary) => void;
 }
 
-export const SkillCards: React.FC<SkillCardsProps> = ({ skills, onUseInChat, onExport }) => {
+export const SkillCards: React.FC<SkillCardsProps> = ({ skills, onUseInChat, onExport, onViewVersions }) => {
     const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
     const [selectedSkillDetail, setSelectedSkillDetail] = useState<Skill | null>(null);
     const [searchQuery, setSearchQuery] = useState<string>("");
@@ -315,6 +316,26 @@ export const SkillCards: React.FC<SkillCardsProps> = ({ skills, onUseInChat, onE
                                                       }
                                                     : undefined
                                             }
+                                            onExport={
+                                                onExport
+                                                    ? s => {
+                                                          // Convert SkillSummary to Skill for the handler
+                                                          const fullSkill: Skill = {
+                                                              ...s,
+                                                              steps: [],
+                                                              agentChain: [],
+                                                              preconditions: [],
+                                                              postconditions: [],
+                                                              successCount: 0,
+                                                              failureCount: 0,
+                                                              createdAt: "",
+                                                              updatedAt: "",
+                                                          };
+                                                          onExport(fullSkill);
+                                                      }
+                                                    : undefined
+                                            }
+                                            onViewVersions={onViewVersions}
                                         />
                                     ))}
                                 </div>

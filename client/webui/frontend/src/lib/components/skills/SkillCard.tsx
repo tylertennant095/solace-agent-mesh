@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Lightbulb, Tag, MoreHorizontal, Users, CheckCircle, XCircle, MessageSquare } from "lucide-react";
+import { Lightbulb, Tag, MoreHorizontal, Users, CheckCircle, XCircle, MessageSquare, History, Download } from "lucide-react";
 
 import { GridCard } from "@/lib/components/common";
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/lib/components/ui";
@@ -10,9 +10,11 @@ interface SkillCardProps {
     isSelected: boolean;
     onSkillClick: () => void;
     onUseInChat?: (skill: SkillSummary) => void;
+    onViewVersions?: (skill: SkillSummary) => void;
+    onExport?: (skill: SkillSummary) => void;
 }
 
-export const SkillCard: React.FC<SkillCardProps> = ({ skill, isSelected, onSkillClick, onUseInChat }) => {
+export const SkillCard: React.FC<SkillCardProps> = ({ skill, isSelected, onSkillClick, onUseInChat, onViewVersions, onExport }) => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     // Format success rate as percentage
@@ -75,18 +77,42 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill, isSelected, onSkill
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" onClick={e => e.stopPropagation()}>
-                                <DropdownMenuItem
-                                    onClick={e => {
-                                        e.stopPropagation();
-                                        setDropdownOpen(false);
-                                        if (onUseInChat) {
+                                {onUseInChat && (
+                                    <DropdownMenuItem
+                                        onClick={e => {
+                                            e.stopPropagation();
+                                            setDropdownOpen(false);
                                             onUseInChat(skill);
-                                        }
-                                    }}
-                                >
-                                    <MessageSquare size={14} className="mr-2" />
-                                    Use in Chat
-                                </DropdownMenuItem>
+                                        }}
+                                    >
+                                        <MessageSquare size={14} className="mr-2" />
+                                        Use in Chat
+                                    </DropdownMenuItem>
+                                )}
+                                {onExport && (
+                                    <DropdownMenuItem
+                                        onClick={e => {
+                                            e.stopPropagation();
+                                            setDropdownOpen(false);
+                                            onExport(skill);
+                                        }}
+                                    >
+                                        <Download size={14} className="mr-2" />
+                                        Export Skill
+                                    </DropdownMenuItem>
+                                )}
+                                {onViewVersions && (
+                                    <DropdownMenuItem
+                                        onClick={e => {
+                                            e.stopPropagation();
+                                            setDropdownOpen(false);
+                                            onViewVersions(skill);
+                                        }}
+                                    >
+                                        <History size={14} className="mr-2" />
+                                        Version History
+                                    </DropdownMenuItem>
+                                )}
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
