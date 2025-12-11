@@ -30,6 +30,9 @@ const FlowChartPanelV2: React.FC<FlowChartPanelV2Props> = ({
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const popoverAnchorRef = useRef<HTMLDivElement>(null);
 
+    // Show detail toggle - controls whether to show nested agent internals
+    const [showDetail, setShowDetail] = useState(true);
+
     // Handle node click
     const handleNodeClick = useCallback(
         (node: LayoutNode) => {
@@ -105,6 +108,27 @@ const FlowChartPanelV2: React.FC<FlowChartPanelV2Props> = ({
             >
                 {({ zoomIn, zoomOut, resetTransform }) => (
                     <>
+                        {/* Show Detail Toggle Switch */}
+                        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-white dark:bg-gray-800 px-4 py-2 rounded-md shadow-md border border-gray-200 dark:border-gray-700">
+                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Show Detail
+                            </span>
+                            <button
+                                onClick={() => setShowDetail(!showDetail)}
+                                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                                    showDetail ? "bg-blue-600" : "bg-gray-300 dark:bg-gray-600"
+                                }`}
+                                title={showDetail ? "Hide nested agent details" : "Show nested agent details"}
+                            >
+                                <span
+                                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                                        showDetail ? "translate-x-6" : "translate-x-1"
+                                    }`}
+                                />
+                            </button>
+                        </div>
+
+                        {/* Zoom Controls */}
                         <div className="absolute top-4 right-4 z-50 flex flex-col gap-2">
                             <button
                                 onClick={() => zoomIn()}
@@ -154,6 +178,7 @@ const FlowChartPanelV2: React.FC<FlowChartPanelV2Props> = ({
                                     selectedStepId={highlightedStepId}
                                     onNodeClick={handleNodeClick}
                                     onEdgeClick={handleEdgeClick}
+                                    showDetail={showDetail}
                                 />
                             </div>
                         </TransformComponent>
