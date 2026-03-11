@@ -636,20 +636,15 @@ export function SharedSessionPage() {
                                     </>
                                 )}
                             </div>
-                            <div className="flex items-center gap-2">
-                                {forkError && <span className="text-destructive text-sm">{forkError}</span>}
-                                {session?.is_owner && session?.session_id ? (
-                                    <Button variant="outline" size="sm" onClick={() => navigate(`/chat?sessionId=${session.session_id}`)}>
-                                        <MessageSquare className="mr-2 h-4 w-4" />
-                                        Go to Chat
-                                    </Button>
-                                ) : (
+                            {!session?.is_owner && (
+                                <div className="flex items-center gap-2">
+                                    {forkError && <span className="text-destructive text-sm">{forkError}</span>}
                                     <Button variant="outline" size="sm" onClick={handleForkChat} disabled={isForking}>
                                         {isForking ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GitFork className="mr-2 h-4 w-4" />}
                                         Fork & Continue
                                     </Button>
-                                )}
-                            </div>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </header>
