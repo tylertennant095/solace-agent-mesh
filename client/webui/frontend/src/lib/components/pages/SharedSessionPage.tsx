@@ -4,7 +4,7 @@
 
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Lock, Building2, AlertCircle, FileText, Network, PanelRightIcon, Link2, GitFork, Loader2, MessageSquare, UserLock } from "lucide-react";
+import { ArrowLeft, Lock, Building2, AlertCircle, FileText, Network, PanelRightIcon, Link2, GitFork, Loader2, UserLock } from "lucide-react";
 import { Button, Spinner, Tabs, TabsList, TabsTrigger, TabsContent, ResizablePanelGroup, ResizablePanel, ResizableHandle, ChatBubble, ChatBubbleMessage, Tooltip, TooltipContent, TooltipTrigger } from "@/lib/components/ui";
 import { CHAT_BUBBLE_MESSAGE_STYLES } from "@/lib/components/ui/chat/chat-bubble-styles";
 import { ViewWorkflowButton } from "@/lib/components/ui/ViewWorkflowButton";
@@ -635,20 +635,15 @@ export function SharedSessionPage() {
                                     Shared by <span className="font-bold">{session.tasks[0]?.user_id || "Unknown"}</span> on <span className="font-bold">{new Date(session.created_time * 1000).toLocaleDateString()}</span>
                                 </span>
                             </div>
-                            <div className="flex items-center gap-2">
-                                {forkError && <span className="text-destructive text-sm">{forkError}</span>}
-                                {session?.is_owner && session?.session_id ? (
-                                    <Button variant="outline" size="sm" onClick={() => navigate(`/chat?sessionId=${session.session_id}`)}>
-                                        <MessageSquare className="mr-2 h-4 w-4" />
-                                        Go to Chat
-                                    </Button>
-                                ) : (
+                            {!session?.is_owner && (
+                                <div className="flex items-center gap-2">
+                                    {forkError && <span className="text-destructive text-sm">{forkError}</span>}
                                     <Button variant="outline" size="sm" onClick={handleForkChat} disabled={isForking}>
                                         {isForking ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GitFork className="mr-2 h-4 w-4" />}
                                         Fork & Continue
                                     </Button>
-                                )}
-                            </div>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </header>
